@@ -89,6 +89,6 @@ ed-translator/
 | :--- | :--- | :--- | :--- |
 | **EDDN** | `http_json_schema` | `formal_schema` | HTTP GET `https://eddn.edcd.io/schemas/<name>/<version>` directly into `schemas/eddn/`. |
 | **Spansh** | `http_openapi_spec` + `http_stream_sample` | `openapi_extract` + `value_profile` | HTTP GET `openapi.json` for schemas + bounded `.jsonl`/`.json.gz` stream for value profiles. |
-| **Inara** | `http_doc_scrape` (or `captured_fixture`) | `sample_infer` | Parse `https://inara.cz/inara-api/` HTML docs programmatically (or stage captured JSON). |
-| **EDSM** | `http_doc_scrape` (or `captured_fixture`) | `sample_infer` | Parse `https://www.edsm.net/en/api-v1` HTML docs programmatically (or stage captured JSON). |
-| **Frontier CAPI** | `captured_fixture` | `sample_infer` | Stage sanitized OAuth2 JSON snapshots from `ed-integration-smoke` / `EDMarketConnector`. |
+| **Inara** | `http_doc_scrape` | `sample_infer` | Parse `https://inara.cz/inara-api/` HTML docs programmatically into sample/spec fixtures. |
+| **EDSM** | `http_doc_scrape` | `sample_infer` | Parse `https://www.edsm.net/en/api-v1` HTML docs programmatically into sample/spec fixtures. |
+| **Frontier CAPI** | `capi_oauth_capture` | `sample_infer` | Acquire sanitized OAuth2 JSON snapshots directly via `ed-api-sync` (zero `ed-integration-smoke` dependency). |
