@@ -11,6 +11,7 @@ members = [
     "ed-api-sync",
     "ed-dto-compiler",
     "ed-schema-infer",
+    "ed-translation-compiler",
     "ed-translator",
 ]
 
@@ -236,6 +237,17 @@ requires-dist = [{ name = "pyyaml", specifier = ">=6.0" }]
 name = "ed-schema-infer"
 version = "0.1.0"
 source = { editable = "tools/ed-schema-infer" }
+dependencies = [
+    { name = "pyyaml" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "pyyaml", specifier = ">=6.0" }]
+
+[[package]]
+name = "ed-translation-compiler"
+version = "0.1.0"
+source = { editable = "tools/ed-translation-compiler" }
 dependencies = [
     { name = "pyyaml" },
 ]
