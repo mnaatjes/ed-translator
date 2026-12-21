@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-21
+
 ### Added
 
 - Added repository-root [AGENTS.md](AGENTS.md) capability manifest documenting the `EdTranslator` runtime facade, build-time CLIs, verification commands, and architectural invariants (`#9`).
