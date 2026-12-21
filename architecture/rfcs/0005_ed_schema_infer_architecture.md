@@ -30,3 +30,37 @@ traceability:
 | **Schema Inference** | `genson` | Streaming incremental `SchemaBuilder.add_object()` over JSONL/JSON records. |
 | **Dialect Meta-Validation** | `jsonschema` | Validates emitted schemas against Draft-07 / 2020-12 meta-schemas. |
 | **Fast JSON Parsing** | `orjson` | Low-memory, high-throughput streaming parse of staged slices. |
+
+## 4. Saturation, Value-Profiling Gate, HITL Checkpoint, & Prototype Results
+
+### 4.1 Data Dump Saturation Check
+
+Streaming inference must verify that the sampled slice captures all structural object trees and properties before declaring a schema complete:
+
+- **Path Saturation Tracking:** During streaming `SchemaBuilder.add_object()`, track every unique flattened JSON path seen and count `rows_since_new_path` (consecutive records that introduce zero new JSON paths).
+- **Early Saturation vs. Exhaustion Warning:** Declare structural saturation when `rows_since_new_path >= W` (default `W = 200`, configurable per provider). If the staged slice hits `max_rows` (or EOF) while `rows_since_new_path < W`, emit a saturation warning in the inference report indicating more sample rows may be needed.
+
+### 4.2 Value-Profiling Gate for Descriptive Docs
+
+Descriptive API documentation sources (such as Inara `local_html_scrape` snapshots) contain field descriptions or synthetic examples rather than production value distributions:
+
+- **Provider Configuration Gate:** Skip `value_profile.json` emission when `providers.yaml` sets `value_profile: false` OR when `adapter == "local_html_scrape"`.
+- **Minimum Sample Guard:** Also skip value-profiling when `row_count < min_sample_rows` (default `min_sample_rows = 20`) unless explicitly overridden, preventing misleading enum/frequency profiles from single-record or doc-derived fixtures.
+
+### 4.3 HITL Checkpoint Parameters & Invariants
+
+`ed-schema-infer` stops at a mandatory Human-in-the-Loop (HITL) checkpoint between `ed-schema-infer build` and `ed-dto-compiler build`:
+
+- **Workflow Position:** `ed-api-sync` -> `ed-schema-infer build` -> **HITL Review & Curation** -> `ed-dto-compiler build`.
+- **Parameters & Artifacts:** Emits `schemas/<provider>/<endpoint>.json` (Draft-07), `data/derived/ed_schema_infer/<provider>_value_profile.json` (when gated on), and an inference summary report (row count, unique paths, `rows_since_new_path`, saturation status, warnings).
+- **Invariants:**
+  - `INV-SCH-01`: Every emitted schema must pass `jsonschema.Draft7Validator.check_schema()` before exiting.
+  - `INV-SCH-02`: `ed-dto-compiler` only compiles schemas marked reviewed/approved (or cleanly committed after HITL inspection).
+  - `INV-DET-06`: Re-running `ed-schema-infer build` never silently overwrites curated override files or manual schema annotations.
+
+### 4.4 Prototype Verification (`scratch/test_schema_infer.py`)
+
+Verified `genson`, `jsonschema` (`Draft7Validator`), and `orjson` via `uv run --with genson --with jsonschema --with orjson python scratch/test_schema_infer.py`:
+
+- **`galaxy_dump.jsonl`:** `rows=10`, `paths=116`, `rows_since_new_path=2`, `draft7_valid=True`, `top_keys=['allegiance', 'bodies', 'bodyCount', 'controllingFaction', 'coords', 'date']`.
+- **`inapi_v1.jsonl`:** `rows=91`, `paths=181`, `rows_since_new_path=1`, `draft7_valid=True`, `top_keys=['eventCustomID', 'eventData', 'eventName', 'eventStatus', 'eventTimestamp', 'events']`.
