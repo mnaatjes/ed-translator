@@ -44,3 +44,15 @@ traceability:
 1. **`AcquisitionAdapterPort`:** `fetch(endpoint_spec, dest_dir, *, max_rows: int) -> StagedArtifact`
 2. **Concrete Adapters:** `HttpJsonSchemaAdapter`, `HttpOpenApiAdapter`, `HttpStreamSampleAdapter`, `HttpDocScrapeAdapter`, `CapiOAuthCaptureAdapter`.
 3. **Staging Controller:** Reads `rules/providers.yaml`, verifies `.local/` is gitignored, dispatches by `adapter`, writes `.tmp` -> `0o444` -> atomic rename, and updates `.local/data/manifest.json`.
+
+## 5. Prototype Findings (`scratch/probe_acquisition.py`)
+
+Live probing against all 5 target classes revealed:
+
+| Source | Probe Result | Architectural Impact |
+| :--- | :--- | :--- |
+| **EDDN (`journal-v1.0.json`)** | `200 OK` (`6,437` bytes, Draft-04) | `http_json_schema` works directly via `EDCD/EDDN` GitHub raw URLs. |
+| **Spansh (`galaxy_1day.json.gz`)** | `200 OK` (`3` rows sampled incrementally) | `http_stream_sample` (`httpx.stream` + `zlib`) works cleanly with bounded memory. |
+| **Spansh (`openapi.json`)** | `404` at `/api/openapi.json` | Requires updated spec URL or `captured_fixture` fallback. |
+| **Inara (`inara-api/`)** | `503` (`INARA - something happened!`) | Bot-gated; `http_doc_scrape` unreliable. Use governed manual capture (`.gemini/rules/manual_schema_acquisition.md`). |
+| **EDSM (`api-v1`)** | `403` (`Just a moment...`) | Cloudflare-gated; `http_doc_scrape` blocked. Use governed manual capture (`.gemini/rules/manual_schema_acquisition.md`). |

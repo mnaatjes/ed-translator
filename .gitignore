@@ -21,3 +21,7 @@ dist/
 # IDEs
 .vscode/
 .idea/
+
+# Local prototype scratchpads
+scratch/
+.scratch/
