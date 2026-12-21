@@ -22,13 +22,14 @@ traceability:
 
 1. **Delegate Codegen & Parity to `ed-schema`:** Use `ed_schema.create_schema_engine()` (`compile_models()` and `verify_parity()`) rather than reimplementing JSON Schema-to-dataclass codegen.
 2. **HITL Approval Gate (`INV-SCH-02`):** Only compile schemas that have been reviewed/approved (`"x-ed-curated": true` or explicit `--include-uncurated` override).
-3. **OpenAPI Decomposition:** Decompose composite OpenAPI specs (`schemas/<provider>/openapi.json`) into per-endpoint `SchemaKey` / component schemas before compilation.
+3. **OpenAPI Decomposition (`components.schemas` + Inline `paths`):** Decompose composite OpenAPI specs (`schemas/<provider>/openapi.json`) into per-endpoint Draft-07 schemas by extracting both `components.schemas` (or `definitions`) and inline `paths.*.(requestBody|responses).content["application/json"].schema` (required for specs like Spansh that define endpoint schemas inline under `paths`).
 4. **Zero Wheel Leakage (`INV-BND-03`):** Keep `ed-schema` scoped to `tools/ed-dto-compiler/pyproject.toml` (never in root `pyproject.toml` runtime dependencies).
 5. **Formatting & CI Hygiene:** Run `ruff format` on generated `_generated/dtos/` modules and verify parity via `ed-dto-compile check`.
 
 ## 3. Decision Outcome
 
 * **Adopt `ed-schema` (`SchemaEngine`)** in `tools/ed-dto-compiler/` for AST-verified dataclass generation and offline parity checks.
+* **Decompose Both Component & Inline OpenAPI Schemas:** `openapi.py` extracts `components.schemas` and inline `paths` `application/json` request/response object schemas into Draft-07 schemas for `ed-schema`, enabling typed DTOs for live REST endpoints (`spansh.openapi`) alongside bulk dump DTOs (`spansh.galaxy_dump`).
 * **Enforce `INV-SCH-02` & `INV-BND-03`:** `ed-dto-compile build` gates on `"x-ed-curated": true` by default, and `tests/architecture/test_wheel_isolation.py` verifies `ed-schema` never enters the runtime wheel.
 * **Emit `dto_manifest.json`** at `data/derived/ed_dto_compiler/dto_manifest.json` recording compiled providers, endpoints, schema SHA-256 hashes, and generated module paths.
 

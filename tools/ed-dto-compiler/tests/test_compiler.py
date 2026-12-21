@@ -39,6 +39,34 @@ def test_openapi_decomposition() -> None:
     assert decomposed["System"]["title"] == "System"
 
 
+def test_openapi_inline_paths_decomposition() -> None:
+    spec = {
+        "openapi": "3.0.3",
+        "components": {},
+        "paths": {
+            "/body/{id64}": {
+                "get": {
+                    "responses": {
+                        "200": {
+                            "content": {
+                                "application/json": {
+                                    "schema": {
+                                        "type": "object",
+                                        "properties": {"id64": {"type": "integer"}},
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+    }
+    decomposed = decompose_openapi_schemas(spec)
+    assert "get_body_id64_response" in decomposed
+    assert decomposed["get_body_id64_response"]["title"] == "get_body_id64_response"
+
+
 def test_compile_provider_enforces_curated_gate_and_generates_dtos(tmp_path: Path) -> None:
     repo = _setup_repo(tmp_path)
     schema_dir = repo / "schemas" / "spansh"
