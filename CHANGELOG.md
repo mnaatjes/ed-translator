@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-21
+
 ### Added
 
 - Implemented `ed-api-sync` (`pull`, `verify`, `status`) with pluggable acquisition adapters (`http_json_schema`, `http_openapi_spec`, `http_stream_sample`, `local_html_scrape`, `capi_oauth_capture`), `.local/data/raw/` retention, and `INV-TOP-02` / `INV-STG-06` staging invariants ([RFC 0004](architecture/rfcs/0004_ed_api_sync_architecture.md), [ADR 0003](architecture/adr/0003_ed_api_sync_architecture.md), [SDD 002](architecture/designs/0002_ed_api_sync_sdd.md), `#4`).
