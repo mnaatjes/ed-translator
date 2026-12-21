@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Committed 26 compiled vendor DTOs under `src/ed_translator/_generated/dtos/` (`eddn`, `inara`, `spansh`) and `data/derived/ed_dto_compiler/dto_manifest.json` (`#7`).
+- Implemented runtime hexagonal translation engine (`EdTranslator` facade, `create_translator()`, `TranslationError`, pure domain normalizers, `eddn`/`inara`/`spansh` mappers, `TranslateToVendorPort`/`TranslateFromVendorPort`, `ExecuteTranslationUseCase`), unit tests, and end-user Diátaxis documentation ([ADR 0006](architecture/adr/0006_runtime_hexagonal_translation_architecture.md), [SDD 005](architecture/designs/0005_runtime_hexagonal_translation_sdd.md), `#8`).
+
 ## [0.3.0] - 2026-12-21
 
 ## [0.2.0] - 2026-12-21
