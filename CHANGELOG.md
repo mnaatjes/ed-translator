@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-21
+
 ### Added
 
 - Committed 26 compiled vendor DTOs under `src/ed_translator/_generated/dtos/` (`eddn`, `inara`, `spansh`) and `data/derived/ed_dto_compiler/dto_manifest.json` (`#7`).
