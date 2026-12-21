@@ -44,3 +44,27 @@ Each `[[...schemas]]` entry maps 1-to-1 to `ed-schema`'s 4-tuple `SchemaKey` and
 * `rules/providers.toml` & `tools/ed-api-sync/` (`INV-TOP-02` staging gate)
 * `tools/ed-schema-infer/`, `tools/ed-dto-compiler/`, `tools/ed-translation-compiler/`
 * `docs/reference/derived/supported_apis.md`
+
+## 6. Directory & Output Topology
+
+```text
+ed-translator/
+├── rules/
+│   ├── providers.toml                  # Source-down SSoT (provider -> endpoint -> schemas)
+│   └── mappings/                       # HITL curated field & enum mappings (*.toml)
+├── schemas/
+│   └── <provider>/<endpoint>.json      # Formal or inferred+curated JSON Schemas
+├── tools/                              # Build-time UV workspace packages (never in wheel)
+│   ├── ed-api-sync/                    # Stage schemas & bounded .json/.json.gz slices
+│   ├── ed-schema-infer/                # Single-pass genson schema + value/enum profiler
+│   ├── ed-dto-compiler/                # Calls ed-schema compile_models() & verify_parity()
+│   └── ed-translation-compiler/        # Compiles mapping tables & supported_apis.md
+├── data/derived/                       # Canonical Tier-2 JSON (provenance-enveloped)
+│   ├── ed_schema_infer/<provider>_value_profile.json
+│   └── ed_dto_compiler/dto_manifest.json
+├── docs/reference/derived/
+│   └── supported_apis.md               # Generated API & endpoint catalog
+├── src/ed_translator/_generated/dtos/
+│   └── <provider>/                     # Compiled vendor dataclasses (shipped in wheel)
+└── .local/data/                        # Gitignored staging snapshots (0o444 + manifest.json)
+```
