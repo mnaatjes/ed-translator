@@ -9,6 +9,8 @@ resolution-markers = [
 [manifest]
 members = [
     "ed-api-sync",
+    "ed-dto-compiler",
+    "ed-schema-infer",
     "ed-translator",
 ]
 
@@ -212,6 +214,28 @@ wheels = [
 name = "ed-api-sync"
 version = "0.1.0"
 source = { editable = "tools/ed-api-sync" }
+dependencies = [
+    { name = "pyyaml" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "pyyaml", specifier = ">=6.0" }]
+
+[[package]]
+name = "ed-dto-compiler"
+version = "0.1.0"
+source = { editable = "tools/ed-dto-compiler" }
+dependencies = [
+    { name = "pyyaml" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "pyyaml", specifier = ">=6.0" }]
+
+[[package]]
+name = "ed-schema-infer"
+version = "0.1.0"
+source = { editable = "tools/ed-schema-infer" }
 dependencies = [
     { name = "pyyaml" },
 ]
