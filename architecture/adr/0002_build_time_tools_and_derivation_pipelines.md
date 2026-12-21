@@ -80,3 +80,15 @@ ed-translator/
 1. **Staging Attribution (`.local/data/manifest.json`):** `ed-api-sync` records `snapshot_id`, `provider`, `endpoint`, `origin_uri`, `sha256`, and `pulled_at_utc` for every staged spec or sample slice.
 2. **Derived Artifact Envelope (`data/derived/*/*.json`):** Every derived JSON file wraps its `payload` in `schema_version`, `pipeline_name`, `upstream_versions`, `input_fingerprints` (`sha256:` digests of `rules/providers.yaml`, staged snapshots, and `schemas/*.json`), and `source_evidence` attributing each schema to its `provider.endpoint` and `snapshot_id`.
 3. **Zero Local Leaks (`INV-DET-03`):** Committed `data/derived/` artifacts strip host-local paths (`origin_uri`, `pulled_at_utc`) while preserving `snapshot_id` and `sha256` digests for full auditability.
+
+## 8. Acquisition Adapters & Execution Routing (`ed-api-sync`)
+
+`rules/providers.yaml` declares `adapter` (routing `ed-api-sync` via `AcquisitionAdapterPort`) and `acquisition_mode` (routing `ed-schema-infer`):
+
+| Provider | `adapter` | `acquisition_mode` | Programmatic Acquisition |
+| :--- | :--- | :--- | :--- |
+| **EDDN** | `http_json_schema` | `formal_schema` | HTTP GET `https://eddn.edcd.io/schemas/<name>/<version>` directly into `schemas/eddn/`. |
+| **Spansh** | `http_openapi_spec` + `http_stream_sample` | `openapi_extract` + `value_profile` | HTTP GET `openapi.json` for schemas + bounded `.jsonl`/`.json.gz` stream for value profiles. |
+| **Inara** | `http_doc_scrape` (or `captured_fixture`) | `sample_infer` | Parse `https://inara.cz/inara-api/` HTML docs programmatically (or stage captured JSON). |
+| **EDSM** | `http_doc_scrape` (or `captured_fixture`) | `sample_infer` | Parse `https://www.edsm.net/en/api-v1` HTML docs programmatically (or stage captured JSON). |
+| **Frontier CAPI** | `captured_fixture` | `sample_infer` | Stage sanitized OAuth2 JSON snapshots from `ed-integration-smoke` / `EDMarketConnector`. |
