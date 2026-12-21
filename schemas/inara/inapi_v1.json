@@ -1,0 +1,742 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "properties": {
+    "eventCustomID": {
+      "type": "integer"
+    },
+    "eventData": {
+      "anyOf": [
+        {
+          "properties": {
+            "avatarImageURL": {
+              "type": "string"
+            },
+            "commanderMainShip": {
+              "properties": {
+                "shipIdent": {
+                  "type": "string"
+                },
+                "shipName": {
+                  "type": "string"
+                },
+                "shipRole": {
+                  "type": "string"
+                },
+                "shipType": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "shipIdent",
+                "shipName",
+                "shipRole",
+                "shipType"
+              ],
+              "type": "object"
+            },
+            "commanderName": {
+              "type": "string"
+            },
+            "commanderRanksPilot": {
+              "items": {
+                "properties": {
+                  "rankName": {
+                    "type": "string"
+                  },
+                  "rankProgress": {
+                    "type": "number"
+                  },
+                  "rankValue": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "rankName",
+                  "rankProgress",
+                  "rankValue"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "commanderSquadron": {
+              "properties": {
+                "SquadronID": {
+                  "type": "integer"
+                },
+                "SquadronMemberRank": {
+                  "type": "string"
+                },
+                "SquadronMembersCount": {
+                  "type": "integer"
+                },
+                "SquadronName": {
+                  "type": "string"
+                },
+                "inaraURL": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "SquadronID",
+                "SquadronMemberRank",
+                "SquadronMembersCount",
+                "SquadronName",
+                "inaraURL"
+              ],
+              "type": "object"
+            },
+            "communitygoalGameID": {
+              "type": "integer"
+            },
+            "communitygoalName": {
+              "type": "string"
+            },
+            "contribution": {
+              "type": "integer"
+            },
+            "contributionsTotal": {
+              "type": "integer"
+            },
+            "contributorsNum": {
+              "type": "integer"
+            },
+            "dataImportActive": {
+              "type": "boolean"
+            },
+            "goalExpiry": {
+              "type": "string"
+            },
+            "inaraURL": {
+              "type": "string"
+            },
+            "influenceGain": {
+              "type": "string"
+            },
+            "isCompleted": {
+              "type": "boolean"
+            },
+            "isCurrentShip": {
+              "type": "boolean"
+            },
+            "isHot": {
+              "type": "boolean"
+            },
+            "isMainShip": {
+              "type": "boolean"
+            },
+            "isPlayer": {
+              "type": "boolean"
+            },
+            "isStolen": {
+              "type": "boolean"
+            },
+            "isSubmit": {
+              "type": "boolean"
+            },
+            "isSuccess": {
+              "type": "boolean"
+            },
+            "isTopRank": {
+              "type": "boolean"
+            },
+            "itemCount": {
+              "type": "integer"
+            },
+            "itemName": {
+              "type": "string"
+            },
+            "itemType": {
+              "type": "string"
+            },
+            "jumpDistance": {
+              "type": "number"
+            },
+            "killCount": {
+              "type": "integer"
+            },
+            "loadoutGameID": {
+              "type": "integer"
+            },
+            "loadoutName": {
+              "type": "string"
+            },
+            "marketInaraURL": {
+              "type": "string"
+            },
+            "minorfactionEffects": {
+              "items": {
+                "properties": {
+                  "influenceGain": {
+                    "type": "string"
+                  },
+                  "minorfactionName": {
+                    "type": "string"
+                  },
+                  "reputationGain": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "influenceGain",
+                  "minorfactionName",
+                  "reputationGain"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "minorfactionNameOrigin": {
+              "type": "string"
+            },
+            "minorfactionNameTarget": {
+              "type": "string"
+            },
+            "missionExpiry": {
+              "type": "string"
+            },
+            "missionGameID": {
+              "type": "integer"
+            },
+            "missionName": {
+              "type": "string"
+            },
+            "opponentName": {
+              "type": "string"
+            },
+            "otherNamesFound": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "percentileBand": {
+              "type": "integer"
+            },
+            "percentileBandReward": {
+              "type": "integer"
+            },
+            "preferredAllegianceName": {
+              "type": "string"
+            },
+            "preferredGameRole": {
+              "type": "string"
+            },
+            "preferredPowerName": {
+              "type": "string"
+            },
+            "reputationGain": {
+              "type": "string"
+            },
+            "rewardCommodities": {
+              "items": {
+                "properties": {
+                  "itemCount": {
+                    "type": "integer"
+                  },
+                  "itemName": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "itemCount",
+                  "itemName"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "rewardCredits": {
+              "type": "integer"
+            },
+            "rewardMaterials": {
+              "items": {
+                "properties": {
+                  "itemCount": {
+                    "type": "integer"
+                  },
+                  "itemName": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "itemCount",
+                  "itemName"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "rewardPermits": {
+              "items": {
+                "properties": {
+                  "starsystemName": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "starsystemName"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "searchName": {
+              "type": "string"
+            },
+            "shipCargoCapacity": {
+              "type": "integer"
+            },
+            "shipGameID": {
+              "type": "integer"
+            },
+            "shipHullValue": {
+              "type": "integer"
+            },
+            "shipIdent": {
+              "type": "string"
+            },
+            "shipInaraID": {
+              "type": "integer"
+            },
+            "shipInaraURL": {
+              "type": "string"
+            },
+            "shipLoadout": {
+              "items": {
+                "properties": {
+                  "engineering": {
+                    "properties": {
+                      "blueprintLevel": {
+                        "type": "integer"
+                      },
+                      "blueprintName": {
+                        "type": "string"
+                      },
+                      "blueprintQuality": {
+                        "type": "integer"
+                      },
+                      "experimentalEffect": {
+                        "type": "string"
+                      },
+                      "modifiers": {
+                        "items": {
+                          "properties": {
+                            "lessIsGood": {
+                              "type": "boolean"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "originalValue": {
+                              "type": "number"
+                            },
+                            "value": {
+                              "type": [
+                                "number",
+                                "string"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "name",
+                            "value"
+                          ],
+                          "type": "object"
+                        },
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "blueprintLevel",
+                      "blueprintName",
+                      "blueprintQuality",
+                      "experimentalEffect",
+                      "modifiers"
+                    ],
+                    "type": "object"
+                  },
+                  "isHot": {
+                    "type": "boolean"
+                  },
+                  "isOn": {
+                    "type": "boolean"
+                  },
+                  "itemAmmoClip": {
+                    "type": "integer"
+                  },
+                  "itemAmmoHopper": {
+                    "type": "integer"
+                  },
+                  "itemHealth": {
+                    "type": "number"
+                  },
+                  "itemName": {
+                    "type": "string"
+                  },
+                  "itemPriority": {
+                    "type": "integer"
+                  },
+                  "itemValue": {
+                    "type": "integer"
+                  },
+                  "slotName": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "isHot",
+                  "isOn",
+                  "itemHealth",
+                  "itemName",
+                  "itemPriority",
+                  "itemValue",
+                  "slotName"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "shipMaxJumpRange": {
+              "type": "number"
+            },
+            "shipModulesValue": {
+              "type": "integer"
+            },
+            "shipName": {
+              "type": "string"
+            },
+            "shipRebuyCost": {
+              "type": "integer"
+            },
+            "shipType": {
+              "type": "string"
+            },
+            "starsystemBodyName": {
+              "type": "string"
+            },
+            "starsystemCoords": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            "starsystemInaraID": {
+              "type": "integer"
+            },
+            "starsystemInaraURL": {
+              "type": "string"
+            },
+            "starsystemName": {
+              "type": "string"
+            },
+            "starsystemNameOrigin": {
+              "type": "string"
+            },
+            "starsystemNameTarget": {
+              "type": "string"
+            },
+            "stationInaraID": {
+              "type": "integer"
+            },
+            "stationInaraURL": {
+              "type": "string"
+            },
+            "stationName": {
+              "type": "string"
+            },
+            "stationNameOrigin": {
+              "type": "string"
+            },
+            "stationNameTarget": {
+              "type": "string"
+            },
+            "suitGameID": {
+              "type": "integer"
+            },
+            "suitLoadout": {
+              "items": {
+                "properties": {
+                  "engineering": {
+                    "items": {
+                      "properties": {
+                        "blueprintName": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "blueprintName"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "itemClass": {
+                    "type": "integer"
+                  },
+                  "itemGameID": {
+                    "type": "integer"
+                  },
+                  "itemName": {
+                    "type": "string"
+                  },
+                  "slotName": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "itemClass",
+                  "itemGameID",
+                  "itemName",
+                  "slotName"
+                ],
+                "type": "object"
+              },
+              "type": "array"
+            },
+            "suitMods": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "suitType": {
+              "type": "string"
+            },
+            "targetType": {
+              "type": "string"
+            },
+            "tierMax": {
+              "type": "integer"
+            },
+            "tierReached": {
+              "type": "integer"
+            },
+            "topRankSize": {
+              "type": "integer"
+            },
+            "transferTime": {
+              "type": "integer"
+            },
+            "userID": {
+              "type": "integer"
+            },
+            "userName": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        {
+          "items": {
+            "properties": {
+              "communitygoalName": {
+                "type": "string"
+              },
+              "contributionsTotal": {
+                "type": "integer"
+              },
+              "contributorsNum": {
+                "type": "integer"
+              },
+              "engineering": {
+                "properties": {
+                  "blueprintLevel": {
+                    "type": "integer"
+                  },
+                  "blueprintName": {
+                    "type": "string"
+                  },
+                  "blueprintQuality": {
+                    "type": "integer"
+                  },
+                  "experimentalEffect": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "blueprintLevel",
+                  "blueprintName",
+                  "blueprintQuality",
+                  "experimentalEffect"
+                ],
+                "type": "object"
+              },
+              "goalDescriptionText": {
+                "type": "string"
+              },
+              "goalExpiry": {
+                "type": "string"
+              },
+              "goalObjectiveText": {
+                "type": "string"
+              },
+              "goalRewardText": {
+                "type": "string"
+              },
+              "inaraURL": {
+                "type": "string"
+              },
+              "isCompleted": {
+                "type": "boolean"
+              },
+              "isHot": {
+                "type": "boolean"
+              },
+              "isStolen": {
+                "type": "boolean"
+              },
+              "itemCount": {
+                "type": "integer"
+              },
+              "itemLocation": {
+                "type": "string"
+              },
+              "itemName": {
+                "type": "string"
+              },
+              "itemType": {
+                "type": "string"
+              },
+              "itemValue": {
+                "type": "integer"
+              },
+              "lastUpdate": {
+                "type": "string"
+              },
+              "marketID": {
+                "type": "integer"
+              },
+              "missionGameID": {
+                "type": "integer"
+              },
+              "starsystemName": {
+                "type": "string"
+              },
+              "stationName": {
+                "type": "string"
+              },
+              "tierMax": {
+                "type": "integer"
+              },
+              "tierReached": {
+                "type": "integer"
+              }
+            },
+            "type": "object"
+          },
+          "type": "array"
+        }
+      ]
+    },
+    "eventName": {
+      "type": "string"
+    },
+    "eventStatus": {
+      "type": "integer"
+    },
+    "eventTimestamp": {
+      "type": "string"
+    },
+    "events": {
+      "items": {
+        "properties": {
+          "eventCustomID": {
+            "type": "integer"
+          },
+          "eventData": {
+            "properties": {
+              "ranks": {
+                "properties": {
+                  "combat": {
+                    "type": "integer"
+                  },
+                  "exploration": {
+                    "type": "integer"
+                  },
+                  "trade": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "combat",
+                  "exploration",
+                  "trade"
+                ],
+                "type": "object"
+              },
+              "searchName": {
+                "type": "string"
+              },
+              "userID": {
+                "type": "integer"
+              },
+              "userName": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "eventName": {
+            "type": "string"
+          },
+          "eventStatus": {
+            "type": "integer"
+          },
+          "eventStatusText": {
+            "type": "string"
+          },
+          "eventTimestamp": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "header": {
+      "properties": {
+        "APIkey": {
+          "type": "string"
+        },
+        "appName": {
+          "type": "string"
+        },
+        "appVersion": {
+          "type": "string"
+        },
+        "commanderFrontierID": {
+          "type": "string"
+        },
+        "commanderName": {
+          "type": "string"
+        },
+        "eventData": {
+          "properties": {
+            "userID": {
+              "type": "integer"
+            },
+            "userName": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "userID",
+            "userName"
+          ],
+          "type": "object"
+        },
+        "eventStatus": {
+          "type": "integer"
+        },
+        "isBeingDeveloped": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "title": "inara_inapi_v1",
+  "type": "object",
+  "x-ed-curated": true
+}
