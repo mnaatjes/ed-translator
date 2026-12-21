@@ -328,7 +328,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "ed-schema", editable = "../ed-schema" },
+    { name = "ed-schema", git = "https://github.com/mnaatjes/ed-schema.git" },
     { name = "orjson", specifier = ">=3.10.0" },
     { name = "pyyaml", specifier = ">=6.0" },
 ]
@@ -336,20 +336,7 @@ requires-dist = [
 [[package]]
 name = "ed-schema"
 version = "1.1.0"
-source = { editable = "../ed-schema" }
-
-[package.metadata]
-requires-dist = [
-    { name = "bump-my-version", marker = "extra == 'dev'", specifier = ">=1.6.0" },
-    { name = "import-linter", marker = "extra == 'dev'", specifier = ">=2.1" },
-    { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.13.0" },
-    { name = "pre-commit", marker = "extra == 'dev'", specifier = ">=4.0.0" },
-    { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0.0" },
-    { name = "pytest-archon", marker = "extra == 'dev'", specifier = ">=0.0.6" },
-    { name = "pytest-cov", marker = "extra == 'dev'", specifier = ">=5.0.0" },
-    { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.7.3" },
-]
-provides-extras = ["dev"]
+source = { git = "https://github.com/mnaatjes/ed-schema.git#74b2d9a5165cea5217712f4cf6444e8eafd84869" }
 
 [[package]]
 name = "ed-schema-infer"

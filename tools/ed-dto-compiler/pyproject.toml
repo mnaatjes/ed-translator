@@ -10,7 +10,7 @@ dependencies = [
 ]
 
 [tool.uv.sources]
-ed-schema = { path = "../../../ed-schema", editable = true }
+ed-schema = { git = "https://github.com/mnaatjes/ed-schema.git" }
 
 [project.scripts]
 ed-dto-compile = "ed_dto_compiler.cli:main"
