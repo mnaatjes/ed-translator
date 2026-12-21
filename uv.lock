@@ -321,11 +321,35 @@ name = "ed-dto-compiler"
 version = "0.1.0"
 source = { editable = "tools/ed-dto-compiler" }
 dependencies = [
+    { name = "ed-schema" },
+    { name = "orjson" },
     { name = "pyyaml" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "pyyaml", specifier = ">=6.0" }]
+requires-dist = [
+    { name = "ed-schema", editable = "../ed-schema" },
+    { name = "orjson", specifier = ">=3.10.0" },
+    { name = "pyyaml", specifier = ">=6.0" },
+]
+
+[[package]]
+name = "ed-schema"
+version = "1.1.0"
+source = { editable = "../ed-schema" }
+
+[package.metadata]
+requires-dist = [
+    { name = "bump-my-version", marker = "extra == 'dev'", specifier = ">=1.6.0" },
+    { name = "import-linter", marker = "extra == 'dev'", specifier = ">=2.1" },
+    { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.13.0" },
+    { name = "pre-commit", marker = "extra == 'dev'", specifier = ">=4.0.0" },
+    { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0.0" },
+    { name = "pytest-archon", marker = "extra == 'dev'", specifier = ">=0.0.6" },
+    { name = "pytest-cov", marker = "extra == 'dev'", specifier = ">=5.0.0" },
+    { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.7.3" },
+]
+provides-extras = ["dev"]
 
 [[package]]
 name = "ed-schema-infer"

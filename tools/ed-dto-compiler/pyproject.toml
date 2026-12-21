@@ -4,8 +4,13 @@ version = "0.1.0"
 description = "Build-time vendor DTO compiler wrapping ed-schema for ed-translator"
 requires-python = ">=3.13"
 dependencies = [
+    "ed-schema",
+    "orjson>=3.10.0",
     "pyyaml>=6.0",
 ]
+
+[tool.uv.sources]
+ed-schema = { path = "../../../ed-schema", editable = true }
 
 [project.scripts]
 ed-dto-compile = "ed_dto_compiler.cli:main"
