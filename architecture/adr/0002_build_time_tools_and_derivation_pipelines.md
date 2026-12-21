@@ -19,20 +19,26 @@ traceability:
 
 ## 2. Decision Drivers
 
-1. **Source-Down SSoT:** `rules/providers.toml` must be the single declarative starting point for all third-party sources, endpoints, and schemas.
-2. **Zero Redundant Streaming:** Sample-based schema inference and value/enum profiling must share one streaming pass over staged `.local/data/` slices.
+1. **Source-Down SSoT:** `rules/providers.yaml` must be the single declarative starting point for all third-party sources, endpoints, and schemas.
+2. **Single-Pass Sampling:** Read each staged sample file once to produce both its JSON Schema and its value/enum profile, avoiding duplicate file scans.
 3. **Formal Schema vs. Sample-Inferred Normalization:** The pipeline must explicitly distinguish when a formal JSON Schema already exists versus when structure must be inferred.
 4. **Strict Staging & Wheel Isolation:** Unregistered files must fail (`INV-TOP-02`), and `tools/*` must never leak into `src/ed_translator/` (`INV-BND-01`, `INV-BND-03`).
+5. **Deterministic Schema Catalog:** Maintain a formal, deterministic catalog of derived source schemas (`data/derived/ed_dto_compiler/dto_manifest.json`) instead of ad-hoc schema discovery.
 
-## 3. Relational Metadata Model (`rules/providers.toml`)
+## 3. Relational Metadata Model (`rules/providers.yaml`)
 
-```toml
-[sources.<provider>]                          # Provider metadata (name, docs_url)
-[sources.<provider>.endpoints.<endpoint>]      # kind = "api_endpoint" | "data_dump", acquisition_mode, url
-[[sources.<provider>.endpoints.<endpoint>.schemas]] # schema_id, discriminator_field, discriminator_value, schema_path, ed_models_target
+```yaml
+sources:
+  <provider>:                                # Provider metadata (name, docs_url)
+    endpoints:
+      <endpoint>:                            # kind: api_endpoint | data_dump, acquisition_mode, url
+        schemas:
+          - schema_id: "..."                 # Maps 1-to-1 to ed-schema SchemaKey & manifest.json
+            discriminator_field: "..."
+            discriminator_value: "..."
+            schema_path: "schemas/<provider>/<endpoint>.json"
+            ed_models_target: "..."
 ```
-
-Each `[[...schemas]]` entry maps 1-to-1 to `ed-schema`'s 4-tuple `SchemaKey` and `manifest.json` provenance.
 
 ## 4. Decision: How Formal JSON Schemas Change Normalization
 
@@ -41,7 +47,7 @@ Each `[[...schemas]]` entry maps 1-to-1 to `ed-schema`'s 4-tuple `SchemaKey` and
 
 ## 5. Validation & Touchpoints
 
-* `rules/providers.toml` & `tools/ed-api-sync/` (`INV-TOP-02` staging gate)
+* `rules/providers.yaml` & `tools/ed-api-sync/` (`INV-TOP-02` staging gate)
 * `tools/ed-schema-infer/`, `tools/ed-dto-compiler/`, `tools/ed-translation-compiler/`
 * `docs/reference/derived/supported_apis.md`
 
@@ -50,8 +56,8 @@ Each `[[...schemas]]` entry maps 1-to-1 to `ed-schema`'s 4-tuple `SchemaKey` and
 ```text
 ed-translator/
 ├── rules/
-│   ├── providers.toml                  # Source-down SSoT (provider -> endpoint -> schemas)
-│   └── mappings/                       # HITL curated field & enum mappings (*.toml)
+│   ├── providers.yaml                  # Source-down SSoT (provider -> endpoint -> schemas)
+│   └── mappings/                       # HITL curated field & enum mappings (*.yaml)
 ├── schemas/
 │   └── <provider>/<endpoint>.json      # Formal or inferred+curated JSON Schemas
 ├── tools/                              # Build-time UV workspace packages (never in wheel)
@@ -68,3 +74,9 @@ ed-translator/
 │   └── <provider>/                     # Compiled vendor dataclasses (shipped in wheel)
 └── .local/data/                        # Gitignored staging snapshots (0o444 + manifest.json)
 ```
+
+## 7. Provenance & Traceability Methodology
+
+1. **Staging Attribution (`.local/data/manifest.json`):** `ed-api-sync` records `snapshot_id`, `provider`, `endpoint`, `origin_uri`, `sha256`, and `pulled_at_utc` for every staged spec or sample slice.
+2. **Derived Artifact Envelope (`data/derived/*/*.json`):** Every derived JSON file wraps its `payload` in `schema_version`, `pipeline_name`, `upstream_versions`, `input_fingerprints` (`sha256:` digests of `rules/providers.yaml`, staged snapshots, and `schemas/*.json`), and `source_evidence` attributing each schema to its `provider.endpoint` and `snapshot_id`.
+3. **Zero Local Leaks (`INV-DET-03`):** Committed `data/derived/` artifacts strip host-local paths (`origin_uri`, `pulled_at_utc`) while preserving `snapshot_id` and `sha256` digests for full auditability.
