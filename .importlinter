@@ -53,3 +53,15 @@ source_modules =
     ed_translator.adapters
 forbidden_modules =
     ed_translator.bootstrap
+
+[importlinter:contract:runtime_tools_isolation]
+name = runtime_tools_isolation
+type = forbidden
+source_modules =
+    ed_translator
+forbidden_modules =
+    ed_api_sync
+    ed_schema_infer
+    ed_dto_compiler
+    ed_translation_compiler
+    tools
