@@ -22,9 +22,9 @@ Consolidated schema and payload reference for `ed-translator` (see `ed-transport
 | Provider | Formal Schema / Spec URL | Acquisition Method |
 | :--- | :--- | :--- |
 | **EDDN** | `https://eddn.edcd.io/schemas/<name>/<version>` (e.g., `journal/1`, `commodity/3`, `outfitting/3`, `shipyard/2`, `navroute/1`, `fssdiscoveryscan/1`, `fssbodysignals/1`, `fssallbodiesfound/1`, `fsssignaldiscovered/1`, `codexentry/1`, `approachsettlement/1`, `dockinggranted/1`, `dockingdenied/1`, `fcmaterials_journal/1`, `fcmaterials_capi/1`) | Direct HTTP GET of formal JSON Schema files (or `EDCD/EDDN` GitHub `schemas/`). |
-| **Spansh** | `https://spansh.co.uk/api/openapi.json` (local copy in `ed-integration-smoke/data/spansh/openapi.json`) | Direct HTTP GET of OpenAPI JSON spec + JSONL galaxy dump samples. |
-| **Inara** | `https://inara.cz/inara-api/` (docs); endpoint `https://inara.cz/inapi/v1/` | No formal JSON Schema; capture sample request/response JSON and infer via `genson` + HITL curation. |
-| **EDSM** | `https://www.edsm.net/en/api-v1` (docs); endpoints `https://www.edsm.net/api-journal-v1/`, `https://www.edsm.net/api-v1/`, `https://www.edsm.net/api-system-v1/` | No formal JSON Schema; capture sample JSON responses and infer via `genson` + HITL curation. |
+| **Spansh** | `https://docs.spansh.co.uk/` (static HTML docs, `200 OK`) + `https://downloads.spansh.co.uk/galaxy_1day.json.gz` | `http_doc_scrape` on `docs.spansh.co.uk` + bounded `http_stream_sample` on JSONL dumps (`/api/openapi.json` is `404`). |
+| **Inara** | `https://inara.cz/inara-api/` (docs); endpoint `https://inara.cz/inapi/v1/` | Bot-gated (`503` to `httpx`); use governed manual capture (`.gemini/rules/manual_schema_acquisition.md`) -> `genson` + HITL. |
+| **EDSM** | `https://www.edsm.net/en/api-v1` (docs); endpoints `https://www.edsm.net/api-journal-v1/`, `https://www.edsm.net/api-v1/`, `https://www.edsm.net/api-system-v1/` | Cloudflare-gated (`403` to `httpx`); use governed manual capture (`.gemini/rules/manual_schema_acquisition.md`) -> `genson` + HITL. |
 | **Frontier CAPI** | `https://companion.orerve.net/` (`/profile`, `/market`, `/shipyard`, `/fleetcarrier`); auth `https://auth.frontierstore.net/` | No formal JSON Schema; capture authenticated JSON snapshots and infer via `genson` + HITL curation. |
 
 ## Source Lineage
