@@ -113,3 +113,7 @@ ed-translator/
 1. **Manual / LLM-Assisted Acquisition Fallback:** When a source is login-gated or blocks scraping, manual/LLM-assisted capture must follow `.gemini/rules/manual_schema_acquisition.md` (requiring source URL, capture timestamp, and explicit `manifest.json` registration — never unattributed paste).
 2. **Polymorphic Payloads:** Endpoints whose `eventData` shape varies by `eventName` (e.g., Inara) must be discriminated per `(provider, endpoint, discriminator_field, discriminator_value)` in `SchemaKey`.
 3. **Small-Sample Nullability & Rate Limits:** `ed-schema-infer` enforces a minimum sample threshold before marking fields required, and `ed-api-sync` respects HTTP 429/backoff and OAuth2 token refresh for CAPI.
+
+## 10. Seed-to-Endpoint Decomposition
+
+When `rules/providers.yaml` declares a composite seed (such as `spansh.endpoints.openapi`), `ed-api-sync` fetches `openapi.json`, and `ed-schema-infer` / `ed-dto-compiler` decompose its `paths` (e.g., `/api/route` -> `neutron_plotter`) into individual `schemas/<provider>/<endpoint>.json` files and `SchemaKey(namespace, endpoint, discriminator_field, discriminator_value)` entries in `data/derived/ed_dto_compiler/dto_manifest.json` and `docs/reference/derived/source_catalog.md`.
