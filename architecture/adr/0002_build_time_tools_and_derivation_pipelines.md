@@ -27,6 +27,9 @@ traceability:
 
 ## 3. Relational Metadata Model (`rules/providers.yaml`)
 
+* **Declared (HITL in `rules/providers.yaml`):** Provider identity (`name`, `docs_url`), `adapter`, `acquisition_mode`, seed URL/endpoint, and `ed_models_target`.
+* **Derived (Automated):** Discovered endpoint list (from `openapi.json` or `http_doc_scrape`), schema titles, `schema_id`s, `sha256` fingerprints, and `docs/reference/derived/source_catalog.md`.
+
 ```yaml
 sources:
   <provider>:                                # Provider metadata (name, docs_url)
@@ -41,6 +44,17 @@ sources:
 ```
 
 ## 4. Decision: How Formal JSON Schemas Change Normalization
+
+```mermaid
+flowchart TD
+    Start["Staged Source (ed-api-sync)"] --> HasSchema{"Formal JSON Schema Exists?"}
+    HasSchema -->|"Yes (formal_schema / openapi_extract)"| SkipGenson["Skip genson; use exact field names & types"]
+    SkipGenson --> ValProf["Extract value/enum frequency profile"]
+    HasSchema -->|"No (sample_infer)"| SinglePass["Single-pass stream: genson schema + value profile"]
+    SinglePass --> HITL["HITL review -> schemas/<provider>/<endpoint>.json"]
+    ValProf --> Map["Map values & fields to ed-models"]
+    HITL --> Map
+```
 
 * **When a formal JSON Schema exists (`formal_schema` / `openapi_extract`):** `ed-schema-infer` **skips `genson` structural inference** because exact field names and types are already known. Normalization focuses strictly on **value/enum frequency profiling** (e.g., star classes, species names) and **field-to-`ed-models` correspondence**.
 * **When no formal JSON Schema exists (`sample_infer`):** `ed-schema-infer` runs a **single streaming pass** over the staged sample slice to emit both the structural JSON Schema (`schemas/<provider>/<endpoint>.json` via `genson`) and the value/enum profile (`data/derived/ed_schema_infer/<provider>_value_profile.json`).
@@ -69,7 +83,8 @@ ed-translator/
 │   ├── ed_schema_infer/<provider>_value_profile.json
 │   └── ed_dto_compiler/dto_manifest.json
 ├── docs/reference/derived/
-│   └── supported_apis.md               # Generated API & endpoint catalog
+│   ├── source_catalog.md               # Generated catalog of sources, endpoints, & schemas
+│   └── supported_apis.md               # Generated API & endpoint capability matrix
 ├── src/ed_translator/_generated/dtos/
 │   └── <provider>/                     # Compiled vendor dataclasses (shipped in wheel)
 └── .local/data/                        # Gitignored staging snapshots (0o444 + manifest.json)
@@ -92,3 +107,9 @@ ed-translator/
 | **Inara** | `http_doc_scrape` | `sample_infer` | Parse `https://inara.cz/inara-api/` HTML docs programmatically into sample/spec fixtures. |
 | **EDSM** | `http_doc_scrape` | `sample_infer` | Parse `https://www.edsm.net/en/api-v1` HTML docs programmatically into sample/spec fixtures. |
 | **Frontier CAPI** | `capi_oauth_capture` | `sample_infer` | Acquire sanitized OAuth2 JSON snapshots directly via `ed-api-sync` (zero `ed-integration-smoke` dependency). |
+
+## 9. Edge-Cases & Fallback Governance
+
+1. **Manual / LLM-Assisted Acquisition Fallback:** When a source is login-gated or blocks scraping, manual/LLM-assisted capture must follow `.gemini/rules/manual_schema_acquisition.md` (requiring source URL, capture timestamp, and explicit `manifest.json` registration — never unattributed paste).
+2. **Polymorphic Payloads:** Endpoints whose `eventData` shape varies by `eventName` (e.g., Inara) must be discriminated per `(provider, endpoint, discriminator_field, discriminator_value)` in `SchemaKey`.
+3. **Small-Sample Nullability & Rate Limits:** `ed-schema-infer` enforces a minimum sample threshold before marking fields required, and `ed-api-sync` respects HTTP 429/backoff and OAuth2 token refresh for CAPI.
