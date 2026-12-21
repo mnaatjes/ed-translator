@@ -226,3 +226,15 @@ def discover_staged_targets(repo_root: Path) -> list[tuple[str, str]]:
             if find_snapshot_file(repo_root, provider, endpoint) is not None:
                 targets.append((provider, endpoint))
     return targets
+
+
+def approve_schema(schema_path: Path) -> None:
+    """Validate `schema_path` and mark it curated (`x-ed-curated: true`)."""
+    if not schema_path.exists():
+        raise FileNotFoundError(f"Schema file not found: {schema_path}")
+    doc = orjson.loads(schema_path.read_bytes())
+    if not isinstance(doc, dict):
+        raise ValueError(f"Schema at {schema_path} must be a JSON object")
+    validator_for(doc).check_schema(doc)
+    doc["x-ed-curated"] = True
+    _write_json_deterministic(schema_path, doc)

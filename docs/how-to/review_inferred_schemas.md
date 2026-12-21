@@ -32,12 +32,13 @@ Open `schemas/<provider>/<endpoint>.json`:
 
 ## 3. Lock Curated Edits (`INV-DET-06`)
 
-Protect manual edits from being overwritten by future `ed-schema-infer build` runs using either mechanism:
+Protect manual edits from being overwritten by future `ed-schema-infer build` runs using any of these options:
 
-* Set `"x-ed-curated": true` at the top level of `schemas/<provider>/<endpoint>.json`.
+* Answer `y` (approve as-is) or `e` (open `$EDITOR`, re-validate, and lock) at the interactive `ed-schema-infer build` prompt.
+* Run `uv run ed-schema-infer approve --provider <provider> --endpoint <endpoint>` after manual edits.
 * Or create a sidecar `schemas/<provider>/<endpoint>.override.json`.
 
-When protected, re-running `ed-schema-infer build` writes new inference output to `<endpoint>.inferred.json` without modifying your curated schema (unless `--force` is passed).
+When protected (`"x-ed-curated": true` or `.override.json`), re-running `ed-schema-infer build` writes new inference output to `<endpoint>.inferred.json` without modifying your curated schema (unless `--force` is passed).
 
 ## 4. Validate & Promote
 

@@ -140,8 +140,15 @@ def test_cli_build_check_status_non_tty(tmp_path: Path, capsys, monkeypatch) -> 
 
     monkeypatch.setattr("ed_schema_infer.cli._find_repo_root", lambda: repo)
     assert main(["status"]) == 0
-    assert main(["build", "--provider", "inara", "--endpoint", "inapi_v1"]) == 0
+    assert (
+        main(["build", "--provider", "inara", "--endpoint", "inapi_v1", "--non-interactive"]) == 0
+    )
     out = capsys.readouterr().out
     assert "HITL Review Required" in out
     assert "skipped" in out
+    assert main(["approve", "--provider", "inara", "--endpoint", "inapi_v1"]) == 0
+    approved_doc = json.loads(
+        (repo / "schemas" / "inara" / "inapi_v1.json").read_text(encoding="utf-8")
+    )
+    assert approved_doc["x-ed-curated"] is True
     assert main(["check"]) == 0

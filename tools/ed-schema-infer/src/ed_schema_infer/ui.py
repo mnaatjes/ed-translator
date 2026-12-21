@@ -2,15 +2,19 @@
 
 from __future__ import annotations
 
+import os
+import subprocess
+import sys
 from pathlib import Path
 
 from rich.console import Console
 from rich.live import Live
 from rich.panel import Panel
+from rich.prompt import Prompt
 from rich.table import Table
 from rich.text import Text
 
-from ed_schema_infer.infer import InferResult
+from ed_schema_infer.infer import InferResult, approve_schema
 
 STAGES: list[tuple[str, str]] = [
     ("load", "Locate snapshot & provider rules"),
@@ -109,8 +113,9 @@ def print_hitl_panel(console: Console, repo_root: Path, results: list[InferResul
     instructions = [
         "1. Inspect each emitted schema in schemas/<provider>/<endpoint>.json "
         "(verify required fields, nullable types, and sparse doc types).",
-        "2. To lock manual edits against re-inference (INV-DET-06), set "
-        '"x-ed-curated": true in the schema or add <endpoint>.override.json.',
+        "2. Approve below ([y/n/e]), or later via `uv run ed-schema-infer approve "
+        "--provider <p> --endpoint <e>` to lock with "
+        '"x-ed-curated": true (INV-DET-06).',
         "3. Once reviewed and approved (INV-SCH-02), run: uv run ed-dto-compile build",
     ]
     if warnings:
@@ -125,3 +130,40 @@ def print_hitl_panel(console: Console, repo_root: Path, results: list[InferResul
             border_style="yellow",
         )
     )
+
+
+def interactive_hitl_prompt(
+    console: Console,
+    repo_root: Path,
+    results: list[InferResult],
+    *,
+    non_interactive: bool = False,
+) -> None:
+    """Prompt the operator in a TTY to approve, edit, or defer each emitted schema."""
+    if non_interactive or not (console.is_terminal and sys.stdin.isatty()):
+        return
+
+    for res in results:
+        if res.schema_path is None:
+            continue
+        rel = res.schema_path.relative_to(repo_root)
+        choice = Prompt.ask(
+            f"Approve & lock [cyan]{rel}[/cyan] (x-ed-curated: true)?",
+            choices=["y", "n", "e"],
+            default="n",
+            console=console,
+        )
+        if choice == "e":
+            editor = os.environ.get("EDITOR", "vi")
+            subprocess.run([editor, str(res.schema_path)], check=False)
+            approve_schema(res.schema_path)
+            console.print(f"[green][APPROVED][/green] Validated and locked {rel}")
+        elif choice == "y":
+            approve_schema(res.schema_path)
+            console.print(f"[green][APPROVED][/green] Locked {rel}")
+        else:
+            console.print(
+                f"[dim][DEFERRED][/dim] Run later: "
+                f"uv run ed-schema-infer approve --provider {res.provider} "
+                f"--endpoint {res.endpoint}"
+            )

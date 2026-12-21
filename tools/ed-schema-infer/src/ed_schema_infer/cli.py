@@ -14,12 +14,17 @@ from ed_schema_infer.infer import (
     PROVIDERS_REL,
     SCHEMAS_REL,
     InferResult,
+    approve_schema,
     discover_staged_targets,
     find_snapshot_file,
     infer_endpoint,
     load_providers,
 )
-from ed_schema_infer.ui import ProgressiveChecklist, print_hitl_panel
+from ed_schema_infer.ui import (
+    ProgressiveChecklist,
+    interactive_hitl_prompt,
+    print_hitl_panel,
+)
 
 
 def _find_repo_root() -> Path:
@@ -53,6 +58,7 @@ def _cmd_build(
     saturation_window: int,
     min_sample_rows: int,
     force: bool,
+    non_interactive: bool,
 ) -> int:
     console = Console()
     try:
@@ -84,6 +90,7 @@ def _cmd_build(
             results.append(res)
 
     print_hitl_panel(console, repo_root, results)
+    interactive_hitl_prompt(console, repo_root, results, non_interactive=non_interactive)
     return 0
 
 
@@ -137,6 +144,19 @@ def _cmd_status(repo_root: Path) -> int:
     return 0
 
 
+def _cmd_approve(repo_root: Path, *, provider: str, endpoint: str) -> int:
+    schema_path = repo_root / SCHEMAS_REL / provider / f"{endpoint}.json"
+    try:
+        approve_schema(schema_path)
+    except Exception as exc:  # noqa: BLE001
+        print(f"[APPROVE FAIL] {exc}")
+        return 1
+    print(
+        f"[APPROVED] Validated and locked {schema_path.relative_to(repo_root)} (x-ed-curated=true)"
+    )
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     """CLI entrypoint for `ed-schema-infer`."""
     parser = argparse.ArgumentParser(prog="ed-schema-infer")
@@ -162,6 +182,18 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Overwrite schemas marked x-ed-curated=true (bypasses INV-DET-06 protection)",
     )
+    build_p.add_argument(
+        "--non-interactive",
+        action="store_true",
+        help="Skip interactive HITL approval prompt after build",
+    )
+
+    approve_p = sub.add_parser(
+        "approve",
+        help="Validate and lock an inferred schema with x-ed-curated=true (INV-SCH-02)",
+    )
+    approve_p.add_argument("--provider", required=True, help="Provider key in rules/providers.yaml")
+    approve_p.add_argument("--endpoint", required=True, help="Endpoint key under --provider")
 
     sub.add_parser("check", help="Offline drift and Draft-07 check for inferred schemas")
     sub.add_parser("status", help="Show staged snapshots and schema-infer status")
@@ -176,7 +208,10 @@ def main(argv: list[str] | None = None) -> int:
             saturation_window=args.saturation_window,
             min_sample_rows=args.min_sample_rows,
             force=args.force,
+            non_interactive=args.non_interactive,
         )
+    if args.command == "approve":
+        return _cmd_approve(root, provider=args.provider, endpoint=args.endpoint)
     if args.command == "check":
         return _cmd_check(root)
     return _cmd_status(root)
