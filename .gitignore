@@ -25,3 +25,9 @@ dist/
 # Local prototype scratchpads
 scratch/
 .scratch/
+
+# Local Antigravity conversation log
+.conversations.md
+
+# Local staging data
+.local/

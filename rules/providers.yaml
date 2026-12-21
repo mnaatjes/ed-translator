@@ -37,7 +37,7 @@ sources:
     endpoints:
       inapi_v1:
         kind: api_endpoint
-        adapter: http_doc_scrape
+        adapter: local_html_scrape
         acquisition_mode: sample_infer
         url: "https://inara.cz/inara-api/"
         ed_models_target: "Commander"
