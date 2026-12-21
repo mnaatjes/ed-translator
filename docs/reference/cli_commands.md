@@ -12,7 +12,7 @@ All build-time pipelines in `tools/` expose formal CLIs operated via `uv run`:
 | CLI | Subcommands | Purpose |
 | :--- | :--- | :--- |
 | `ed-api-sync` | `pull`, `verify`, `status` | Acquires schemas/samples into `.local/data/snapshots/` (`0o444`, `.json`/`.jsonl`), updates `manifest.json`, and enforces `INV-TOP-02` / `INV-STG-06`. |
-| `ed-schema-infer` | `check`, `status` | Tracks `sample_infer` endpoints and verifies inferred schema/value-profile sync. |
+| `ed-schema-infer` | `build`, `approve`, `check`, `status` | Infers Draft-07 JSON Schemas into `schemas/`, prompts for HITL approval (`x-ed-curated: true`), and emits gated value profiles (`INV-SCH-01`, `INV-DET-06`). |
 | `ed-dto-compile` | `check`, `status` | Verifies parity between `schemas/` and compiled `_generated/dtos/` via `ed-schema`. |
 | `ed-translation-compile` | `build`, `check`, `status` | Generates and drift-checks `docs/reference/derived/source_catalog.md` and `supported_apis.md`. |
 
@@ -26,6 +26,17 @@ All build-time pipelines in `tools/` expose formal CLIs operated via `uv run`:
 * `ed-api-sync verify`: Enforces `INV-TOP-02` (registered providers only) and `INV-STG-06` (`.json`/`.jsonl` only in `snapshots/`).
 * `ed-api-sync status`: Prints registered provider and endpoint counts from `rules/providers.yaml`.
 
+## `ed-schema-infer` Options & Gates
+
+* `ed-schema-infer build [--provider <provider>] [--endpoint <endpoint>] [--saturation-window 200] [--min-sample-rows 20] [--force] [--non-interactive]`
+  * Streams staged `.json`/`.jsonl` snapshots via `orjson` and builds Draft-07 schemas via `genson` (skipping `genson` on `formal_schema` / `openapi_extract`).
+  * Tracks path saturation (`rows_since_new_path >= --saturation-window`) and skips value-profiling on `local_html_scrape`, `value_profile: false`, or `< --min-sample-rows`.
+  * Validates every schema with `Draft7Validator.check_schema()` (`INV-SCH-01`) and preserves curated schemas marked `"x-ed-curated": true` (`INV-DET-06`).
+  * Displays a live progressive checklist (`rich`), prints a **HITL Review Panel**, and interactively prompts (`[y/n/e]`) in a TTY to approve/edit/defer unless `--non-interactive` is set.
+* `ed-schema-infer approve --provider <provider> --endpoint <endpoint>`: Validates an inferred schema and stamps `"x-ed-curated": true` (`INV-SCH-02`).
+* `ed-schema-infer check`: Meta-validates all schemas under `schemas/` and verifies `rules/providers.yaml` sync.
+* `ed-schema-infer status`: Lists staged snapshots available for inference.
+
 ## Common Workflows
 
 ```bash
@@ -35,6 +46,10 @@ uv run ed-api-sync pull --provider spansh --endpoint galaxy_dump --max-rows 100
 
 # Verify staging hygiene (INV-TOP-02, INV-STG-06)
 uv run ed-api-sync verify
+
+# Infer Draft-07 schemas and gated value profiles (stops for HITL review)
+uv run ed-schema-infer build --provider spansh --endpoint galaxy_dump
+uv run ed-schema-infer check
 
 # Regenerate derived catalogs
 uv run ed-translation-compile build

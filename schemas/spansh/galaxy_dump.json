@@ -1,0 +1,1121 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "properties": {
+    "allegiance": {
+      "type": [
+        "null",
+        "string"
+      ]
+    },
+    "bodies": {
+      "items": {
+        "properties": {
+          "absoluteMagnitude": {
+            "type": "number"
+          },
+          "age": {
+            "type": "integer"
+          },
+          "argOfPeriapsis": {
+            "type": "number"
+          },
+          "ascendingNode": {
+            "type": "number"
+          },
+          "atmosphereComposition": {
+            "properties": {
+              "Carbon dioxide": {
+                "type": "number"
+              },
+              "Helium": {
+                "type": "number"
+              },
+              "Hydrogen": {
+                "type": "number"
+              },
+              "Iron": {
+                "type": "number"
+              },
+              "Nitrogen": {
+                "type": "number"
+              },
+              "Oxygen": {
+                "type": "number"
+              },
+              "Silicates": {
+                "type": "number"
+              },
+              "Sulphur dioxide": {
+                "type": "number"
+              },
+              "Water": {
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "atmosphereType": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "axialTilt": {
+            "type": "number"
+          },
+          "belts": {
+            "items": {
+              "properties": {
+                "innerRadius": {
+                  "type": "number"
+                },
+                "mass": {
+                  "type": "number"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "outerRadius": {
+                  "type": "number"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "innerRadius",
+                "mass",
+                "name",
+                "outerRadius",
+                "type"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "bodyId": {
+            "type": "integer"
+          },
+          "distanceToArrival": {
+            "type": "number"
+          },
+          "earthMasses": {
+            "type": "number"
+          },
+          "gravity": {
+            "type": "number"
+          },
+          "id64": {
+            "type": "integer"
+          },
+          "isLandable": {
+            "type": "boolean"
+          },
+          "luminosity": {
+            "type": "string"
+          },
+          "mainStar": {
+            "type": "boolean"
+          },
+          "materials": {
+            "properties": {
+              "Antimony": {
+                "type": "number"
+              },
+              "Arsenic": {
+                "type": "number"
+              },
+              "Cadmium": {
+                "type": "number"
+              },
+              "Carbon": {
+                "type": "number"
+              },
+              "Chromium": {
+                "type": "number"
+              },
+              "Germanium": {
+                "type": "number"
+              },
+              "Iron": {
+                "type": "number"
+              },
+              "Manganese": {
+                "type": "number"
+              },
+              "Mercury": {
+                "type": "number"
+              },
+              "Molybdenum": {
+                "type": "number"
+              },
+              "Nickel": {
+                "type": "number"
+              },
+              "Niobium": {
+                "type": "number"
+              },
+              "Phosphorus": {
+                "type": "number"
+              },
+              "Polonium": {
+                "type": "number"
+              },
+              "Ruthenium": {
+                "type": "number"
+              },
+              "Selenium": {
+                "type": "number"
+              },
+              "Sulphur": {
+                "type": "number"
+              },
+              "Technetium": {
+                "type": "number"
+              },
+              "Tellurium": {
+                "type": "number"
+              },
+              "Tin": {
+                "type": "number"
+              },
+              "Tungsten": {
+                "type": "number"
+              },
+              "Vanadium": {
+                "type": "number"
+              },
+              "Yttrium": {
+                "type": "number"
+              },
+              "Zinc": {
+                "type": "number"
+              },
+              "Zirconium": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "Iron",
+              "Nickel"
+            ],
+            "type": "object"
+          },
+          "meanAnomaly": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "orbitalEccentricity": {
+            "type": "number"
+          },
+          "orbitalInclination": {
+            "type": "number"
+          },
+          "orbitalPeriod": {
+            "type": "number"
+          },
+          "parents": {
+            "items": {
+              "properties": {
+                "Null": {
+                  "type": "integer"
+                },
+                "Planet": {
+                  "type": "integer"
+                },
+                "Star": {
+                  "type": "integer"
+                }
+              },
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "radius": {
+            "type": "number"
+          },
+          "reserveLevel": {
+            "type": "string"
+          },
+          "rings": {
+            "items": {
+              "properties": {
+                "id64": {
+                  "type": "integer"
+                },
+                "innerRadius": {
+                  "type": "number"
+                },
+                "mass": {
+                  "type": "number"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "outerRadius": {
+                  "type": "number"
+                },
+                "signals": {
+                  "properties": {
+                    "signals": {
+                      "properties": {
+                        "Benitoite": {
+                          "type": "integer"
+                        },
+                        "Monazite": {
+                          "type": "integer"
+                        },
+                        "Painite": {
+                          "type": "integer"
+                        },
+                        "Rhodplumsite": {
+                          "type": "integer"
+                        },
+                        "Serendibite": {
+                          "type": "integer"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "updateTime": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "signals",
+                    "updateTime"
+                  ],
+                  "type": "object"
+                },
+                "type": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "innerRadius",
+                "mass",
+                "name",
+                "outerRadius",
+                "type"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "rotationalPeriod": {
+            "type": "number"
+          },
+          "rotationalPeriodTidallyLocked": {
+            "type": "boolean"
+          },
+          "semiMajorAxis": {
+            "type": "number"
+          },
+          "signals": {
+            "properties": {
+              "genuses": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "signals": {
+                "properties": {
+                  "$PlanetaryMiningLocation_Name;": {
+                    "type": "integer"
+                  },
+                  "$SAA_SignalType_Biological;": {
+                    "type": "integer"
+                  },
+                  "$SAA_SignalType_Geological;": {
+                    "type": "integer"
+                  },
+                  "$SAA_SignalType_Human;": {
+                    "type": "integer"
+                  }
+                },
+                "type": "object"
+              },
+              "updateTime": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "signals",
+              "updateTime"
+            ],
+            "type": "object"
+          },
+          "solarMasses": {
+            "type": "number"
+          },
+          "solarRadius": {
+            "type": "number"
+          },
+          "solidComposition": {
+            "properties": {
+              "Ice": {
+                "type": "number"
+              },
+              "Metal": {
+                "type": "number"
+              },
+              "Rock": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "Ice",
+              "Metal",
+              "Rock"
+            ],
+            "type": "object"
+          },
+          "spectralClass": {
+            "type": "string"
+          },
+          "stations": {
+            "items": {
+              "properties": {
+                "allegiance": {
+                  "type": "string"
+                },
+                "controllingFaction": {
+                  "type": "string"
+                },
+                "controllingFactionState": {
+                  "type": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "distanceToArrival": {
+                  "type": "number"
+                },
+                "economies": {
+                  "properties": {
+                    "Agriculture": {
+                      "type": "number"
+                    },
+                    "Colony": {
+                      "type": "number"
+                    },
+                    "High Tech": {
+                      "type": "number"
+                    },
+                    "Industrial": {
+                      "type": "number"
+                    },
+                    "Military": {
+                      "type": "number"
+                    },
+                    "Refinery": {
+                      "type": "number"
+                    },
+                    "Terraforming": {
+                      "type": "number"
+                    },
+                    "Tourism": {
+                      "type": "number"
+                    }
+                  },
+                  "type": "object"
+                },
+                "government": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "integer"
+                },
+                "landingPads": {
+                  "properties": {
+                    "large": {
+                      "type": "integer"
+                    },
+                    "medium": {
+                      "type": "integer"
+                    },
+                    "small": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "large",
+                    "medium",
+                    "small"
+                  ],
+                  "type": "object"
+                },
+                "latitude": {
+                  "type": "number"
+                },
+                "longitude": {
+                  "type": "number"
+                },
+                "market": {
+                  "properties": {
+                    "commodities": {
+                      "items": {
+                        "properties": {
+                          "buyPrice": {
+                            "type": "integer"
+                          },
+                          "category": {
+                            "type": "string"
+                          },
+                          "commodityId": {
+                            "type": "integer"
+                          },
+                          "demand": {
+                            "type": "integer"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "sellPrice": {
+                            "type": "integer"
+                          },
+                          "supply": {
+                            "type": "integer"
+                          },
+                          "symbol": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "buyPrice",
+                          "category",
+                          "commodityId",
+                          "demand",
+                          "name",
+                          "sellPrice",
+                          "supply",
+                          "symbol"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "prohibitedCommodities": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "updateTime": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "commodities",
+                    "prohibitedCommodities",
+                    "updateTime"
+                  ],
+                  "type": "object"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "outfitting": {
+                  "properties": {
+                    "modules": {
+                      "items": {
+                        "properties": {
+                          "category": {
+                            "type": "string"
+                          },
+                          "class": {
+                            "type": "integer"
+                          },
+                          "moduleId": {
+                            "type": "integer"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "rating": {
+                            "type": "string"
+                          },
+                          "ship": {
+                            "type": "string"
+                          },
+                          "symbol": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "category",
+                          "class",
+                          "moduleId",
+                          "name",
+                          "rating",
+                          "symbol"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "updateTime": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "modules",
+                    "updateTime"
+                  ],
+                  "type": "object"
+                },
+                "primaryEconomy": {
+                  "type": "string"
+                },
+                "realName": {
+                  "type": "string"
+                },
+                "services": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "shipyard": {
+                  "properties": {
+                    "ships": {
+                      "items": {
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "shipId": {
+                            "type": "integer"
+                          },
+                          "symbol": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "shipId",
+                          "symbol"
+                        ],
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "updateTime": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ships",
+                    "updateTime"
+                  ],
+                  "type": "object"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "updateTime": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "controllingFaction",
+                "controllingFactionState",
+                "economies",
+                "government",
+                "id",
+                "market",
+                "name",
+                "primaryEconomy",
+                "updateTime"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "subType": {
+            "type": "string"
+          },
+          "surfacePressure": {
+            "type": "number"
+          },
+          "surfaceTemperature": {
+            "type": "number"
+          },
+          "terraformingState": {
+            "type": "string"
+          },
+          "timestamps": {
+            "properties": {
+              "distanceToArrival": {
+                "type": "string"
+              },
+              "meanAnomaly": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "type": {
+            "type": "string"
+          },
+          "updateTime": {
+            "type": "string"
+          },
+          "volcanismType": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "bodyId",
+          "id64",
+          "name",
+          "stations",
+          "timestamps",
+          "type",
+          "updateTime"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "bodyCount": {
+      "type": "integer"
+    },
+    "controllingFaction": {
+      "properties": {
+        "allegiance": {
+          "type": "string"
+        },
+        "government": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "pendingStates": {
+          "items": {
+            "properties": {
+              "state": {
+                "type": "string"
+              },
+              "trend": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "state",
+              "trend"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "allegiance",
+        "government",
+        "name",
+        "pendingStates"
+      ],
+      "type": "object"
+    },
+    "coords": {
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "type": "object"
+    },
+    "date": {
+      "type": "string"
+    },
+    "factions": {
+      "items": {
+        "properties": {
+          "activeStates": {
+            "items": {
+              "properties": {
+                "state": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "state"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "allegiance": {
+            "type": "string"
+          },
+          "government": {
+            "type": "string"
+          },
+          "influence": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "pendingStates": {
+            "items": {
+              "properties": {
+                "state": {
+                  "type": "string"
+                },
+                "trend": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "state",
+                "trend"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "state": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "allegiance",
+          "government",
+          "influence",
+          "name",
+          "state"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "government": {
+      "type": "string"
+    },
+    "id64": {
+      "type": "integer"
+    },
+    "name": {
+      "type": "string"
+    },
+    "population": {
+      "type": "integer"
+    },
+    "primaryEconomy": {
+      "type": "string"
+    },
+    "secondaryEconomy": {
+      "type": "string"
+    },
+    "security": {
+      "type": "string"
+    },
+    "stations": {
+      "items": {
+        "properties": {
+          "allegiance": {
+            "type": "string"
+          },
+          "carrierDockingAccess": {
+            "type": "string"
+          },
+          "carrierName": {
+            "type": "string"
+          },
+          "controllingFaction": {
+            "type": "string"
+          },
+          "controllingFactionState": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "distanceToArrival": {
+            "type": "number"
+          },
+          "economies": {
+            "properties": {
+              "Agriculture": {
+                "type": "number"
+              },
+              "Colony": {
+                "type": "number"
+              },
+              "Extraction": {
+                "type": "number"
+              },
+              "High Tech": {
+                "type": "number"
+              },
+              "Industrial": {
+                "type": "number"
+              },
+              "Military": {
+                "type": "number"
+              },
+              "Private Enterprise": {
+                "type": "number"
+              },
+              "Refinery": {
+                "type": "number"
+              },
+              "Terraforming": {
+                "type": "number"
+              },
+              "Tourism": {
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "government": {
+            "type": "string"
+          },
+          "id": {
+            "type": "integer"
+          },
+          "landingPads": {
+            "properties": {
+              "large": {
+                "type": "integer"
+              },
+              "medium": {
+                "type": "integer"
+              },
+              "small": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "large",
+              "medium",
+              "small"
+            ],
+            "type": "object"
+          },
+          "market": {
+            "properties": {
+              "commodities": {
+                "items": {
+                  "properties": {
+                    "buyPrice": {
+                      "type": "integer"
+                    },
+                    "category": {
+                      "type": "string"
+                    },
+                    "commodityId": {
+                      "type": "integer"
+                    },
+                    "demand": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "sellPrice": {
+                      "type": "integer"
+                    },
+                    "supply": {
+                      "type": "integer"
+                    },
+                    "symbol": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "buyPrice",
+                    "category",
+                    "commodityId",
+                    "demand",
+                    "name",
+                    "sellPrice",
+                    "supply",
+                    "symbol"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "prohibitedCommodities": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "updateTime": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "commodities",
+              "prohibitedCommodities",
+              "updateTime"
+            ],
+            "type": "object"
+          },
+          "name": {
+            "type": "string"
+          },
+          "outfitting": {
+            "properties": {
+              "modules": {
+                "items": {
+                  "properties": {
+                    "category": {
+                      "type": "string"
+                    },
+                    "class": {
+                      "type": "integer"
+                    },
+                    "moduleId": {
+                      "type": "integer"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "rating": {
+                      "type": "string"
+                    },
+                    "ship": {
+                      "type": "string"
+                    },
+                    "symbol": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "category",
+                    "class",
+                    "moduleId",
+                    "name",
+                    "rating",
+                    "symbol"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "updateTime": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "modules",
+              "updateTime"
+            ],
+            "type": "object"
+          },
+          "primaryEconomy": {
+            "type": "string"
+          },
+          "realName": {
+            "type": "string"
+          },
+          "services": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "shipyard": {
+            "properties": {
+              "ships": {
+                "items": {
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "shipId": {
+                      "type": "integer"
+                    },
+                    "symbol": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "shipId",
+                    "symbol"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "updateTime": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "ships",
+              "updateTime"
+            ],
+            "type": "object"
+          },
+          "state": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "updateTime": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "distanceToArrival",
+          "government",
+          "id",
+          "landingPads",
+          "name",
+          "primaryEconomy",
+          "services",
+          "type",
+          "updateTime"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "timestamps": {
+      "properties": {
+        "factions": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "factions"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "bodies",
+    "coords",
+    "date",
+    "id64",
+    "name",
+    "stations"
+  ],
+  "title": "spansh_galaxy_dump",
+  "type": "object",
+  "x-ed-curated": true
+}
