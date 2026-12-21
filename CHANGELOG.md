@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Implemented `ed-api-sync` (`pull`, `verify`, `status`) with pluggable acquisition adapters (`http_json_schema`, `http_openapi_spec`, `http_stream_sample`, `local_html_scrape`, `capi_oauth_capture`), `.local/data/raw/` retention, and `INV-TOP-02` / `INV-STG-06` staging invariants ([RFC 0004](architecture/rfcs/0004_ed_api_sync_architecture.md), [ADR 0003](architecture/adr/0003_ed_api_sync_architecture.md), [SDD 002](architecture/designs/0002_ed_api_sync_sdd.md), `#4`).
+- Implemented `ed-schema-infer` (`build`, `approve`, `check`, `status`) with `orjson` + `genson` Draft-07 streaming inference, path-saturation tracking, descriptive-doc value-profiling gates, `rich` progressive checklist UI, interactive HITL approval (`INV-SCH-01`, `INV-SCH-02`, `INV-DET-06`), and curated schemas for `EDDN`, `Inara`, and `Spansh` ([RFC 0005](architecture/rfcs/0005_ed_schema_infer_architecture.md), [ADR 0004](architecture/adr/0004_ed_schema_infer_architecture.md), [SDD 003](architecture/designs/0003_ed_schema_infer_sdd.md), `#5`).
+- Implemented `ed-dto-compiler` (`build`, `check`, `status`) wrapping `ed-schema` (`SchemaEngine`) for AST-verified dataclass generation, `components.schemas` + inline `paths` OpenAPI decomposition, `INV-SCH-02` curation gating, and `dto_manifest.json` emission ([RFC 0006](architecture/rfcs/0006_ed_dto_compiler_architecture.md), [ADR 0005](architecture/adr/0005_ed_dto_compiler_architecture.md), [SDD 004](architecture/designs/0004_ed_dto_compiler_sdd.md), `#6`).
+
 ## [0.1.0] - 2026-12-21
 
 ### Added
