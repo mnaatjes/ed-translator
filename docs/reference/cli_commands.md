@@ -13,7 +13,7 @@ All build-time pipelines in `tools/` expose formal CLIs operated via `uv run`:
 | :--- | :--- | :--- |
 | `ed-api-sync` | `pull`, `verify`, `status` | Acquires schemas/samples into `.local/data/snapshots/` (`0o444`, `.json`/`.jsonl`), updates `manifest.json`, and enforces `INV-TOP-02` / `INV-STG-06`. |
 | `ed-schema-infer` | `build`, `approve`, `check`, `status` | Infers Draft-07 JSON Schemas into `schemas/`, prompts for HITL approval (`x-ed-curated: true`), and emits gated value profiles (`INV-SCH-01`, `INV-DET-06`). |
-| `ed-dto-compile` | `check`, `status` | Verifies parity between `schemas/` and compiled `_generated/dtos/` via `ed-schema`. |
+| `ed-dto-compile` | `build`, `check`, `status` | Compiles approved `schemas/` into frozen Python DTOs under `src/ed_translator/_generated/dtos/` via `ed-schema` and verifies parity (`INV-SCH-02`, `INV-BND-03`). |
 | `ed-translation-compile` | `build`, `check`, `status` | Generates and drift-checks `docs/reference/derived/source_catalog.md` and `supported_apis.md`. |
 
 ## `ed-api-sync` Options & Adapters
@@ -37,6 +37,15 @@ All build-time pipelines in `tools/` expose formal CLIs operated via `uv run`:
 * `ed-schema-infer check`: Meta-validates all schemas under `schemas/` and verifies `rules/providers.yaml` sync.
 * `ed-schema-infer status`: Lists staged snapshots available for inference.
 
+## `ed-dto-compile` Options & Gates
+
+* `ed-dto-compile build [--provider <provider>] [--include-uncurated]`
+  * Compiles schemas marked `"x-ed-curated": true` (`INV-SCH-02`) into frozen dataclasses under `src/ed_translator/_generated/dtos/<provider>/` using `ed-schema`.
+  * Decomposes OpenAPI `components.schemas` into Draft-07 component schemas before compilation.
+  * Emits `data/derived/ed_dto_compiler/dto_manifest.json`.
+* `ed-dto-compile check [--include-uncurated]`: Verifies AST parity between `schemas/` and `_generated/dtos/` via `ed-schema`.
+* `ed-dto-compile status`: Lists provider directories under `schemas/`.
+
 ## Common Workflows
 
 ```bash
@@ -50,6 +59,10 @@ uv run ed-api-sync verify
 # Infer Draft-07 schemas and gated value profiles (stops for HITL review)
 uv run ed-schema-infer build --provider spansh --endpoint galaxy_dump
 uv run ed-schema-infer check
+
+# Compile approved schemas into frozen Python DTOs
+uv run ed-dto-compile build
+uv run ed-dto-compile check
 
 # Regenerate derived catalogs
 uv run ed-translation-compile build

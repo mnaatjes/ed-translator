@@ -321,11 +321,22 @@ name = "ed-dto-compiler"
 version = "0.1.0"
 source = { editable = "tools/ed-dto-compiler" }
 dependencies = [
+    { name = "ed-schema" },
+    { name = "orjson" },
     { name = "pyyaml" },
 ]
 
 [package.metadata]
-requires-dist = [{ name = "pyyaml", specifier = ">=6.0" }]
+requires-dist = [
+    { name = "ed-schema", git = "https://github.com/mnaatjes/ed-schema.git" },
+    { name = "orjson", specifier = ">=3.10.0" },
+    { name = "pyyaml", specifier = ">=6.0" },
+]
+
+[[package]]
+name = "ed-schema"
+version = "1.1.0"
+source = { git = "https://github.com/mnaatjes/ed-schema.git#74b2d9a5165cea5217712f4cf6444e8eafd84869" }
 
 [[package]]
 name = "ed-schema-infer"
