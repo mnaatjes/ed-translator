@@ -13,3 +13,23 @@ class DomainValidationError(DomainError):
 
 class HealthCheckFailedError(DomainError):
     """Raised when an assertive operational health check fails."""
+
+
+class TranslationError(DomainError):
+    """Raised when inbound or outbound translation fails validation or mapping."""
+
+    def __init__(
+        self,
+        reason: str,
+        *,
+        provider: str = "",
+        endpoint: str = "",
+        field: str | None = None,
+    ) -> None:
+        self.provider = provider
+        self.endpoint = endpoint
+        self.field = field
+        self.reason = reason
+        target = f"{provider}.{endpoint}" if provider and endpoint else (provider or "unknown")
+        field_part = f" field={field!r}" if field else ""
+        super().__init__(f"[{target}{field_part}] {reason}")
