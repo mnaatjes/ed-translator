@@ -1,0 +1,63 @@
+sources:
+  eddn:
+    name: "Elite Dangerous Data Network (EDDN)"
+    docs_url: "https://github.com/EDCD/EDDN/tree/master/schemas"
+    endpoints:
+      journal:
+        kind: api_endpoint
+        adapter: http_json_schema
+        acquisition_mode: formal_schema
+        url: "https://raw.githubusercontent.com/EDCD/EDDN/master/schemas/journal-v1.0.json"
+        ed_models_target: "JournalEvent"
+      commodity:
+        kind: api_endpoint
+        adapter: http_json_schema
+        acquisition_mode: formal_schema
+        url: "https://raw.githubusercontent.com/EDCD/EDDN/master/schemas/commodity-v3.0.json"
+        ed_models_target: "Market"
+  spansh:
+    name: "Spansh"
+    docs_url: "https://spansh.co.uk/api/openapi.json"
+    endpoints:
+      openapi:
+        kind: api_endpoint
+        adapter: http_openapi_spec
+        acquisition_mode: openapi_extract
+        url: "https://spansh.co.uk/api/openapi.json"
+        ed_models_target: "System"
+      galaxy_dump:
+        kind: data_dump
+        adapter: http_stream_sample
+        acquisition_mode: value_profile
+        url: "https://downloads.spansh.co.uk/galaxy_1day.json.gz"
+        ed_models_target: "Body"
+  inara:
+    name: "Inara"
+    docs_url: "https://inara.cz/inara-api/"
+    endpoints:
+      inapi_v1:
+        kind: api_endpoint
+        adapter: http_doc_scrape
+        acquisition_mode: sample_infer
+        url: "https://inara.cz/inara-api/"
+        ed_models_target: "Commander"
+  edsm:
+    name: "EDSM"
+    docs_url: "https://www.edsm.net/en/api-v1"
+    endpoints:
+      api_v1:
+        kind: api_endpoint
+        adapter: http_doc_scrape
+        acquisition_mode: sample_infer
+        url: "https://www.edsm.net/en/api-v1"
+        ed_models_target: "Location"
+  capi:
+    name: "Frontier Companion API (CAPI)"
+    docs_url: "https://companion.orerve.net/"
+    endpoints:
+      profile:
+        kind: api_endpoint
+        adapter: capi_oauth_capture
+        acquisition_mode: sample_infer
+        url: "https://companion.orerve.net/profile"
+        ed_models_target: "Commander"
