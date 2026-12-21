@@ -132,3 +132,48 @@ class LocalHtmlScrapeAdapter(AcquisitionAdapterPort):
             row_count=len(records),
             raw_path=html_path,
         )
+
+
+class CapiOAuthCaptureAdapter(AcquisitionAdapterPort):
+    """Fetches CAPI JSON via ED_CAPI_TOKEN or stages sanitized .json from raw/<provider>/."""
+
+    def fetch(
+        self,
+        spec: EndpointSpec,
+        raw_dir: Path,
+        *,
+        max_rows: int = 1000,
+    ) -> StagedPayload:
+        import os
+
+        token = os.environ.get("ED_CAPI_TOKEN", "").strip()
+        if token:
+            with httpx.Client(
+                headers={
+                    "Authorization": f"Bearer {token}",
+                    "User-Agent": "ed-api-sync/0.1",
+                },
+                follow_redirects=True,
+            ) as client:
+                resp = client.get(spec.url, timeout=20.0)
+                resp.raise_for_status()
+                parsed = orjson.loads(resp.content)
+            canonical = (
+                orjson.dumps(parsed, option=orjson.OPT_INDENT_2 | orjson.OPT_SORT_KEYS) + b"\n"
+            )
+            return StagedPayload(filename=f"{spec.endpoint}.json", content=canonical, row_count=1)
+
+        json_files = sorted(raw_dir.glob("*.json"))
+        if not json_files:
+            raise FileNotFoundError(
+                f"Set ED_CAPI_TOKEN or place a sanitized .json capture in {raw_dir}."
+            )
+        raw_path = json_files[-1]
+        parsed = orjson.loads(raw_path.read_bytes())
+        canonical = orjson.dumps(parsed, option=orjson.OPT_INDENT_2 | orjson.OPT_SORT_KEYS) + b"\n"
+        return StagedPayload(
+            filename=f"{spec.endpoint}.json",
+            content=canonical,
+            row_count=1,
+            raw_path=raw_path,
+        )

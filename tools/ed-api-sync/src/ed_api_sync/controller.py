@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from ed_api_sync.adapters import (
+    CapiOAuthCaptureAdapter,
     HttpJsonSchemaAdapter,
     HttpStreamSampleAdapter,
     LocalHtmlScrapeAdapter,
@@ -27,6 +28,7 @@ DEFAULT_ADAPTERS: dict[str, AcquisitionAdapterPort] = {
     "http_openapi_spec": HttpJsonSchemaAdapter(),
     "http_stream_sample": HttpStreamSampleAdapter(),
     "local_html_scrape": LocalHtmlScrapeAdapter(),
+    "capi_oauth_capture": CapiOAuthCaptureAdapter(),
 }
 
 

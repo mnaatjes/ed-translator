@@ -41,3 +41,35 @@ def test_local_html_scrape_adapter_and_controller(tmp_path: Path, monkeypatch: o
     assert staged_file.exists()
     assert staged_file.suffix == ".jsonl"
     assert (staged_file.stat().st_mode & 0o777) == 0o444
+
+
+def test_capi_oauth_capture_adapter_from_raw_fixture(tmp_path: Path, monkeypatch: object) -> None:
+    """Verify CapiOAuthCaptureAdapter stages sanitized raw/*.json into 0o444 .json."""
+    from ed_api_sync.adapters import CapiOAuthCaptureAdapter
+
+    raw_dir = tmp_path / ".local" / "data" / "raw" / "capi"
+    raw_dir.mkdir(parents=True)
+    (raw_dir / "profile.json").write_text('{"commander": {"name": "Artie"}}', encoding="utf-8")
+
+    import ed_api_sync.controller as ctrl
+
+    monkeypatch.delenv("ED_CAPI_TOKEN", raising=False)
+    monkeypatch.setattr(ctrl, "ensure_local_gitignored", lambda _root: None)
+
+    spec = EndpointSpec(
+        provider="capi",
+        endpoint="profile",
+        kind="api_endpoint",
+        adapter="capi_oauth_capture",
+        acquisition_mode="sample_infer",
+        url="https://companion.orerve.net/profile",
+    )
+    entry = pull_endpoint(
+        tmp_path,
+        spec,
+        adapters={"capi_oauth_capture": CapiOAuthCaptureAdapter()},
+    )
+    assert entry["row_count"] == 1
+    staged_file = tmp_path / ".local" / "data" / entry["relative_path"]
+    assert staged_file.suffix == ".json"
+    assert (staged_file.stat().st_mode & 0o777) == 0o444

@@ -23,7 +23,7 @@ sources:
         kind: api_endpoint
         adapter: http_openapi_spec
         acquisition_mode: openapi_extract
-        url: "https://spansh.co.uk/api/openapi.json"
+        url: "https://raw.githubusercontent.com/spansh/elite_dangerous_schemas/main/api.openapi.json"
         ed_models_target: "System"
       galaxy_dump:
         kind: data_dump
@@ -47,7 +47,7 @@ sources:
     endpoints:
       api_v1:
         kind: api_endpoint
-        adapter: http_doc_scrape
+        adapter: local_html_scrape
         acquisition_mode: sample_infer
         url: "https://www.edsm.net/en/api-v1"
         ed_models_target: "Location"
