@@ -3,7 +3,7 @@ title: "RFC 0004: ed-api-sync Acquisition & Staging Controller Architecture"
 tags: ["rfc", "architecture", "ed-api-sync", "staging", "manifest", "ed-translator"]
 created_at: "2026-12-21"
 last_updated_at: "2026-12-21"
-status: "draft"
+status: "accepted"
 traceability:
   rfcs:
     - "0002_build_time_tools_and_derivation_pipelines.md"
