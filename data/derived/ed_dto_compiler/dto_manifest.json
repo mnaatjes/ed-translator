@@ -1,0 +1,77 @@
+{
+  "providers": {
+    "eddn": {
+      "generated_files": [
+        "src/ed_translator/_generated/dtos/eddn/journal.py"
+      ],
+      "schemas_compiled": [
+        "journal"
+      ],
+      "skipped_uncurated": []
+    },
+    "inara": {
+      "generated_files": [
+        "src/ed_translator/_generated/dtos/inara/inapi_v1.py"
+      ],
+      "schemas_compiled": [
+        "inapi_v1"
+      ],
+      "skipped_uncurated": []
+    },
+    "spansh": {
+      "generated_files": [
+        "src/ed_translator/_generated/dtos/spansh/galaxy_dump.py",
+        "src/ed_translator/_generated/dtos/spansh/get_body_id64_response.py",
+        "src/ed_translator/_generated/dtos/spansh/get_dump_id64_response.py",
+        "src/ed_translator/_generated/dtos/spansh/get_kind_searchable_fields_response.py",
+        "src/ed_translator/_generated/dtos/spansh/get_kind_sortable_fields_response.py",
+        "src/ed_translator/_generated/dtos/spansh/get_nearest_response.py",
+        "src/ed_translator/_generated/dtos/spansh/get_results_job_response.py",
+        "src/ed_translator/_generated/dtos/spansh/get_search_response.py",
+        "src/ed_translator/_generated/dtos/spansh/get_search_systems_response.py",
+        "src/ed_translator/_generated/dtos/spansh/get_station_marketid_response.py",
+        "src/ed_translator/_generated/dtos/spansh/get_system_id64_response.py",
+        "src/ed_translator/_generated/dtos/spansh/post_colonisation_route_response.py",
+        "src/ed_translator/_generated/dtos/spansh/post_engineer_route_request.py",
+        "src/ed_translator/_generated/dtos/spansh/post_engineer_route_response.py",
+        "src/ed_translator/_generated/dtos/spansh/post_exobiology_route_response.py",
+        "src/ed_translator/_generated/dtos/spansh/post_fleetcarrier_route_response.py",
+        "src/ed_translator/_generated/dtos/spansh/post_generic_route_response.py",
+        "src/ed_translator/_generated/dtos/spansh/post_riches_route_response.py",
+        "src/ed_translator/_generated/dtos/spansh/post_route_response.py",
+        "src/ed_translator/_generated/dtos/spansh/post_search_tourist_route_guid_response.py",
+        "src/ed_translator/_generated/dtos/spansh/post_tourist_route_response.py",
+        "src/ed_translator/_generated/dtos/spansh/post_trade_enroute_response.py",
+        "src/ed_translator/_generated/dtos/spansh/post_trade_loops_response.py",
+        "src/ed_translator/_generated/dtos/spansh/post_trade_route_response.py"
+      ],
+      "schemas_compiled": [
+        "galaxy_dump",
+        "openapi:get_body_id64_response",
+        "openapi:post_colonisation_route_response",
+        "openapi:get_dump_id64_response",
+        "openapi:post_engineer_route_request",
+        "openapi:post_engineer_route_response",
+        "openapi:post_exobiology_route_response",
+        "openapi:post_fleetcarrier_route_response",
+        "openapi:post_generic_route_response",
+        "openapi:get_nearest_response",
+        "openapi:get_results_job_response",
+        "openapi:post_riches_route_response",
+        "openapi:post_route_response",
+        "openapi:get_search_response",
+        "openapi:get_search_systems_response",
+        "openapi:post_search_tourist_route_guid_response",
+        "openapi:get_station_marketId_response",
+        "openapi:get_system_id64_response",
+        "openapi:post_tourist_route_response",
+        "openapi:post_trade_enroute_response",
+        "openapi:post_trade_loops_response",
+        "openapi:post_trade_route_response",
+        "openapi:get_kind_searchable_fields_response",
+        "openapi:get_kind_sortable_fields_response"
+      ],
+      "skipped_uncurated": []
+    }
+  }
+}
