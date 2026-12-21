@@ -64,3 +64,12 @@ Verified `genson`, `jsonschema` (`Draft7Validator`), and `orjson` via `uv run --
 
 - **`galaxy_dump.jsonl`:** `rows=10`, `paths=116`, `rows_since_new_path=2`, `draft7_valid=True`, `top_keys=['allegiance', 'bodies', 'bodyCount', 'controllingFaction', 'coords', 'date']`.
 - **`inapi_v1.jsonl`:** `rows=91`, `paths=181`, `rows_since_new_path=1`, `draft7_valid=True`, `top_keys=['eventCustomID', 'eventData', 'eventName', 'eventStatus', 'eventTimestamp', 'events']`.
+
+## 5. CLI UX & Documentation Requirements
+
+1. **Progressive Checklist Status Display (`rich`):** `ed-schema-infer build` renders a live terminal stage checklist (`rich.live.Live` / `rich.console.Console` with TTY fallback to plain log lines) showing:
+   - Completed stages greyed/dimmed with a checkmark (`[dim green]✓[/] [dim]...[/]`),
+   - Active stage highlighted with a spinner (`⠋ ...`),
+   - Pending stages queued below (`[ ] ...`).
+2. **HITL Terminal Prompt & Instructions:** When `ed-schema-infer build` completes, it prints a structured HITL Review Panel listing generated schema paths, saturation status, any warnings, and exact step-by-step instructions for inspecting/curating schemas before running `ed-dto-compiler build`.
+3. **Diataxis Documentation:** The ADR and implementation must include dedicated `docs/` guides (reference + how-to) covering both the `ed-schema-infer` CLI and the HITL review/curation workflow.
