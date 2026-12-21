@@ -102,7 +102,7 @@ ed-translator/
 
 | Provider | `adapter` | `acquisition_mode` | Programmatic Acquisition |
 | :--- | :--- | :--- | :--- |
-| **EDDN** | `http_json_schema` | `formal_schema` | HTTP GET `https://eddn.edcd.io/schemas/<name>/<version>` directly into `schemas/eddn/`. |
+| **EDDN** | `http_json_schema` | `formal_schema` | HTTP GET `https://raw.githubusercontent.com/EDCD/EDDN/master/schemas/<schema>.json` directly into `schemas/eddn/`. |
 | **Spansh** | `http_openapi_spec` + `http_stream_sample` | `openapi_extract` + `value_profile` | HTTP GET `openapi.json` for schemas + bounded `.jsonl`/`.json.gz` stream for value profiles. |
 | **Inara** | `http_doc_scrape` | `sample_infer` | Parse `https://inara.cz/inara-api/` HTML docs programmatically into sample/spec fixtures. |
 | **EDSM** | `http_doc_scrape` | `sample_infer` | Parse `https://www.edsm.net/en/api-v1` HTML docs programmatically into sample/spec fixtures. |
