@@ -17,6 +17,16 @@ Consolidated schema and payload reference for `ed-translator` (see `ed-transport
 | **EDSM** | Informal JSON | `/api-logs-v1/set-logs`, `/api-v1/sphere-systems`, `/api-v1/system`, `/api-system-v1/bodies` | `FSDJump`, `Location`, `Scan` |
 | **Frontier CAPI** | Informal JSON | `/profile`, `/market`, `/shipyard`, `/fleetcarrier` | `Commander`, `Ship`, `Market`, `Carrier` |
 
+## Schema Acquisition URLs & Methods
+
+| Provider | Formal Schema / Spec URL | Acquisition Method |
+| :--- | :--- | :--- |
+| **EDDN** | `https://eddn.edcd.io/schemas/<name>/<version>` (e.g., `journal/1`, `commodity/3`, `outfitting/3`, `shipyard/2`, `navroute/1`, `fssdiscoveryscan/1`, `fssbodysignals/1`, `fssallbodiesfound/1`, `fsssignaldiscovered/1`, `codexentry/1`, `approachsettlement/1`, `dockinggranted/1`, `dockingdenied/1`, `fcmaterials_journal/1`, `fcmaterials_capi/1`) | Direct HTTP GET of formal JSON Schema files (or `EDCD/EDDN` GitHub `schemas/`). |
+| **Spansh** | `https://spansh.co.uk/api/openapi.json` (local copy in `ed-integration-smoke/data/spansh/openapi.json`) | Direct HTTP GET of OpenAPI JSON spec + JSONL galaxy dump samples. |
+| **Inara** | `https://inara.cz/inara-api/` (docs); endpoint `https://inara.cz/inapi/v1/` | No formal JSON Schema; capture sample request/response JSON and infer via `genson` + HITL curation. |
+| **EDSM** | `https://www.edsm.net/en/api-v1` (docs); endpoints `https://www.edsm.net/api-journal-v1/`, `https://www.edsm.net/api-v1/`, `https://www.edsm.net/api-system-v1/` | No formal JSON Schema; capture sample JSON responses and infer via `genson` + HITL curation. |
+| **Frontier CAPI** | `https://companion.orerve.net/` (`/profile`, `/market`, `/shipyard`, `/fleetcarrier`); auth `https://auth.frontierstore.net/` | No formal JSON Schema; capture authenticated JSON snapshots and infer via `genson` + HITL curation. |
+
 ## Source Lineage
 
 * `ed-telemetry/architecture/research/` (`eddn/`, `frontier_companion_api_capi_specification.md`, `third_party_telemetry_schemas_and_payloads.md`)
