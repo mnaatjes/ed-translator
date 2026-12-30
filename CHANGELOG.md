@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-30
+
+### Added
+- Aligned Agent & LLM context (`GEMINI.md`, `AGENTS.md`, `.agents/skills/verify-all/SKILL.md`, `run-translator-tools`, and `review-inferred-schemas`) per `RFC 0032` (`#12`, `#13`).
+
 ## [0.5.1] - 2026-12-30
 
 ### Added
