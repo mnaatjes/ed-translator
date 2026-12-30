@@ -372,7 +372,7 @@ requires-dist = [{ name = "pyyaml", specifier = ">=6.0" }]
 
 [[package]]
 name = "ed-translator"
-version = "0.1.0"
+version = "0.5.1"
 source = { editable = "." }
 
 [package.optional-dependencies]
