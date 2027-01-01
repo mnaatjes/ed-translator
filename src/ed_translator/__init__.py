@@ -4,7 +4,7 @@ from .adapters.driving.translator import EdTranslator
 from .bootstrap.container import create_translator
 from .core.domain.exceptions import TranslationError
 
-__version__ = "0.5.2"
+__version__ = "0.5.3"
 
 __all__ = [
     "EdTranslator",
