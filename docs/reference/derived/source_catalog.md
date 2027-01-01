@@ -14,7 +14,7 @@ last_updated_at: "2026-12-21"
 | `capi` | `profile` | `api_endpoint` | `capi_oauth_capture` | `sample_infer` | `Commander` |
 | `eddn` | `commodity` | `api_endpoint` | `http_json_schema` | `formal_schema` | `Market` |
 | `eddn` | `journal` | `api_endpoint` | `http_json_schema` | `formal_schema` | `JournalEvent` |
-| `edsm` | `api_v1` | `api_endpoint` | `http_doc_scrape` | `sample_infer` | `Location` |
-| `inara` | `inapi_v1` | `api_endpoint` | `http_doc_scrape` | `sample_infer` | `Commander` |
+| `edsm` | `api_v1` | `api_endpoint` | `local_html_scrape` | `sample_infer` | `Location` |
+| `inara` | `inapi_v1` | `api_endpoint` | `local_html_scrape` | `sample_infer` | `Commander` |
 | `spansh` | `galaxy_dump` | `data_dump` | `http_stream_sample` | `value_profile` | `Body` |
 | `spansh` | `openapi` | `api_endpoint` | `http_openapi_spec` | `openapi_extract` | `System` |

@@ -81,6 +81,8 @@ def _cmd_status(repo_root: Path) -> int:
 def main(argv: list[str] | None = None) -> int:
     """CLI entrypoint for `ed-dto-compile`."""
     parser = argparse.ArgumentParser(prog="ed-dto-compile")
+    parser.add_argument("-V", "--version", action="version", version="%(prog)s 0.1.0")
+    parser.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
     sub = parser.add_subparsers(dest="command", required=True)
 
     build_p = sub.add_parser("build", help="Compile approved schemas into frozen Python DTOs")

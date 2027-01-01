@@ -4,11 +4,14 @@ from __future__ import annotations
 
 from typing import Any
 
+from ..._generated.dtos.eddn.journal import EddnJournalHeaderDTO
 from ...core.ports.driving.translator_port import (
     TranslateFromVendorPort,
     TranslateToVendorPort,
     TranslationQueryPort,
 )
+
+SUPPORTED_HEADER_DTO = EddnJournalHeaderDTO
 
 
 class EdTranslator:

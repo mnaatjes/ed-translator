@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 from typing import Any
 
-import yaml
+from ed_translation_compiler.gate import TranslationGateError, load_and_validate_sources
 
-PROVIDERS_REL = "rules/providers.yaml"
 SOURCE_CATALOG_REL = "docs/reference/derived/source_catalog.md"
 SUPPORTED_APIS_REL = "docs/reference/derived/supported_apis.md"
 GENERATED_BANNER = (
@@ -19,11 +19,6 @@ GENERATED_BANNER = (
 
 def _find_repo_root() -> Path:
     return Path(__file__).resolve().parents[4]
-
-
-def _load_sources(repo_root: Path) -> dict[str, Any]:
-    data = yaml.safe_load((repo_root / PROVIDERS_REL).read_text(encoding="utf-8"))
-    return dict(data.get("sources", {}))
 
 
 def _render_source_catalog(sources: dict[str, Any]) -> str:
@@ -82,48 +77,85 @@ def _render_supported_apis(sources: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
-def _cmd_build(repo_root: Path) -> int:
-    sources = _load_sources(repo_root)
+def _cmd_build(repo_root: Path, as_json: bool = False) -> int:
+    sources = load_and_validate_sources(repo_root)
     cat_path = repo_root / SOURCE_CATALOG_REL
     api_path = repo_root / SUPPORTED_APIS_REL
     cat_path.parent.mkdir(parents=True, exist_ok=True)
     cat_path.write_text(_render_source_catalog(sources), encoding="utf-8")
     api_path.write_text(_render_supported_apis(sources), encoding="utf-8")
-    print(
-        f"[BUILD PASS] ed-translation-compiler wrote {SOURCE_CATALOG_REL} and {SUPPORTED_APIS_REL}."
-    )
+    if as_json:
+        print(json.dumps({"status": "ok", "providers": len(sources)}))
+    else:
+        print(
+            f"[BUILD PASS] ed-translation-compiler wrote "
+            f"{SOURCE_CATALOG_REL} and {SUPPORTED_APIS_REL}."
+        )
     return 0
 
 
-def _cmd_check(repo_root: Path) -> int:
-    sources = _load_sources(repo_root)
+def _cmd_check(repo_root: Path, as_json: bool = False) -> int:
+    sources = load_and_validate_sources(repo_root)
     cat_path = repo_root / SOURCE_CATALOG_REL
     api_path = repo_root / SUPPORTED_APIS_REL
     if not cat_path.exists() or not api_path.exists():
-        print("[CHECK FAIL] Missing derived markdown artifacts.")
+        if as_json:
+            print(json.dumps({"status": "drift", "reason": "missing"}))
+        else:
+            print("[CHECK FAIL] Missing derived markdown artifacts.")
         return 1
     if cat_path.read_text(encoding="utf-8") != _render_source_catalog(
         sources
     ) or api_path.read_text(encoding="utf-8") != _render_supported_apis(sources):
-        print("[CHECK FAIL] Derived markdown artifacts out of sync.")
+        if as_json:
+            print(json.dumps({"status": "drift", "reason": "out_of_sync"}))
+        else:
+            print("[CHECK FAIL] Derived markdown artifacts out of sync.")
         return 1
-    print(f"[CHECK PASS] ed-translation-compiler in sync (providers={len(sources)}).")
+    if as_json:
+        print(json.dumps({"status": "ok", "providers": len(sources)}))
+    else:
+        print(f"[CHECK PASS] ed-translation-compiler in sync (providers={len(sources)}).")
+    return 0
+
+
+def _cmd_status(repo_root: Path, as_json: bool = False) -> int:
+    sources = load_and_validate_sources(repo_root)
+    if as_json:
+        print(json.dumps({"tool": "ed-translation-compile", "providers": len(sources)}))
+    else:
+        print(f"[STATUS] ed-translation-compiler providers={len(sources)}")
     return 0
 
 
 def main(argv: list[str] | None = None) -> int:
     """CLI entrypoint for `ed-translation-compile`."""
     parser = argparse.ArgumentParser(prog="ed-translation-compile")
+    parser.add_argument("-V", "--version", action="version", version="%(prog)s 0.1.0")
+    parser.add_argument("--json", action="store_true", dest="as_json")
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("build", help="Generate source_catalog.md and supported_apis.md")
-    sub.add_parser("check", help="Offline drift check")
-    sub.add_parser("status", help="Show status")
+    for cmd_name, help_text in (
+        ("build", "Generate source_catalog.md and supported_apis.md"),
+        ("check", "Offline drift check"),
+        ("status", "Show status"),
+    ):
+        p = sub.add_parser(cmd_name, help=help_text)
+        p.add_argument("--json", action="store_true", dest="as_json")
     args = parser.parse_args(argv)
 
     root = _find_repo_root()
-    if args.command == "build":
-        return _cmd_build(root)
-    return _cmd_check(root)
+    try:
+        if args.command == "build":
+            return _cmd_build(root, as_json=args.as_json)
+        if args.command == "check":
+            return _cmd_check(root, as_json=args.as_json)
+        return _cmd_status(root, as_json=args.as_json)
+    except TranslationGateError as exc:
+        if args.as_json:
+            print(json.dumps({"status": "error", "error": str(exc)}))
+        else:
+            print(f"[GATE FAIL] {exc}", file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":
