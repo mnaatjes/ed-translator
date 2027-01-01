@@ -67,3 +67,16 @@ dev = [
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/ed_translator"]
+
+[[tool.mypy.overrides]]
+module = [
+    "yaml",
+    "yaml.*",
+    "genson",
+    "genson.*",
+    "jsonschema",
+    "jsonschema.*",
+    "ed_schema",
+    "ed_schema.*",
+]
+ignore_missing_imports = true

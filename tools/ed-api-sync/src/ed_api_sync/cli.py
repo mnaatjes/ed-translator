@@ -87,6 +87,8 @@ def _cmd_pull(repo_root: Path, provider: str, endpoint: str, max_rows: int) -> i
 def main(argv: list[str] | None = None) -> int:
     """CLI entrypoint for `ed-api-sync`."""
     parser = argparse.ArgumentParser(prog="ed-api-sync")
+    parser.add_argument("-V", "--version", action="version", version="%(prog)s 0.1.0")
+    parser.add_argument("--json", action="store_true", dest="as_json", help="Emit JSON output.")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("verify", help="Verify staging hygiene and providers.yaml (INV-TOP-02/STG-06)")
     sub.add_parser("status", help="Show registered providers and endpoints")

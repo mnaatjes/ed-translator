@@ -22,8 +22,28 @@ def get_bin(cmd_name: str) -> str:
 CHECKS = [
     ("Pre-commit hooks", [get_bin("pre-commit"), "run", "--all-files"]),
     ("Import linter boundary contracts", [get_bin("lint-imports")]),
-    ("Static type verification", [get_bin("mypy"), "src/"]),
-    ("Unit and architectural compliance tests", [get_bin("pytest"), "tests/"]),
+    (
+        "Static type verification",
+        [
+            get_bin("mypy"),
+            "src/",
+            "tools/ed-api-sync/src/",
+            "tools/ed-dto-compiler/src/",
+            "tools/ed-schema-infer/src/",
+            "tools/ed-translation-compiler/src/",
+        ],
+    ),
+    (
+        "Unit and architectural compliance tests",
+        [
+            get_bin("pytest"),
+            "tests/",
+            "tools/ed-api-sync/tests/",
+            "tools/ed-dto-compiler/tests/",
+            "tools/ed-schema-infer/tests/",
+            "tools/ed-translation-compiler/tests/",
+        ],
+    ),
 ]
 
 

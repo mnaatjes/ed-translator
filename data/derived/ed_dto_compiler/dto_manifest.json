@@ -1,4 +1,11 @@
 {
+  "input_fingerprints": {
+    "rules/providers.yaml": "sha256:b5ed03ccc3f7c19b334983add9fd35b8214de745f675d7c6de5c4c50148c3341",
+    "schemas/eddn/journal.json": "sha256:ae529883ceb8e8db588f1562d5b3f31053188bed352e1a630ce34ab366705cf6",
+    "schemas/inara/inapi_v1.json": "sha256:b18b8504bded149af0dc35bcc17bcded130b2d7f73aeaadbaf94acf971339f52",
+    "schemas/spansh/galaxy_dump.json": "sha256:99e6fe3078ebc025a6ff213aa8bfedbaa64d9bac110f998afe8fc74f93822e29",
+    "schemas/spansh/openapi.json": "sha256:dceed015c4239453c49c0253545e165d782e8d843bf66814fab31f491fdd6b0a"
+  },
   "providers": {
     "eddn": {
       "generated_files": [

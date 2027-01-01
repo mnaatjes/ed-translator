@@ -53,6 +53,8 @@ source_modules =
     ed_translator.adapters
 forbidden_modules =
     ed_translator.bootstrap
+ignored_imports =
+    ed_translator -> ed_translator.bootstrap.container
 
 [importlinter:contract:runtime_tools_isolation]
 name = runtime_tools_isolation

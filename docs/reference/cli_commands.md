@@ -2,19 +2,19 @@
 title: "CLI Commands Reference"
 tags: ["reference", "cli", "tools", "ed-translator"]
 created_at: "2026-12-21"
-last_updated_at: "2026-12-21"
+last_updated_at: "2027-01-01"
 ---
 
 # CLI Commands Reference
 
-All build-time pipelines in `tools/` expose formal CLIs operated via `uv run`:
+All build-time pipelines in `tools/` expose formal CLIs operated via `uv run` and support `-V` / `--version` and `--json` (`RFC 0031`):
 
 | CLI | Subcommands | Purpose |
 | :--- | :--- | :--- |
 | `ed-api-sync` | `pull`, `verify`, `status` | Acquires schemas/samples into `.local/data/snapshots/` (`0o444`, `.json`/`.jsonl`), updates `manifest.json`, and enforces `INV-TOP-02` / `INV-STG-06`. |
 | `ed-schema-infer` | `build`, `approve`, `check`, `status` | Infers Draft-07 JSON Schemas into `schemas/`, prompts for HITL approval (`x-ed-curated: true`), and emits gated value profiles (`INV-SCH-01`, `INV-DET-06`). |
 | `ed-dto-compile` | `build`, `check`, `status` | Compiles approved `schemas/` into frozen Python DTOs under `src/ed_translator/_generated/dtos/` via `ed-schema` and verifies parity (`INV-SCH-02`, `INV-BND-03`). |
-| `ed-translation-compile` | `build`, `check`, `status` | Generates and drift-checks `docs/reference/derived/source_catalog.md` and `supported_apis.md`. |
+| `ed-translation-compile` | `build`, `check`, `status` | Validates `rules/providers.yaml` via `gate.py` (`ENF-SDD-11`) and generates/drift-checks `docs/reference/derived/source_catalog.md` and `supported_apis.md`. |
 
 ## `ed-api-sync` Options & Adapters
 

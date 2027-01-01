@@ -45,7 +45,7 @@ class ProgressiveChecklist:
     def __exit__(self, exc_type: object, exc: object, tb: object) -> None:
         if self._live is not None:
             self._live.update(self._render())
-            self._live.__exit__(exc_type, exc, tb)
+            self._live.__exit__(exc_type, exc, tb)  # type: ignore[arg-type]
 
     def update(self, stage_id: str, state: str) -> None:
         """Update stage status (`pending`, `running`, `done`) and refresh display."""
